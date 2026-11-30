@@ -337,6 +337,22 @@
     ]
   },
   {
+    "id": "anexo-i-comercio-das",
+    "nome": "DAS do Comércio e Crédito de ICMS na NF",
+    "descricao": "Calcula o DAS do comércio (Anexo I) pela RBT12 do mês anterior, detalha a repartição dos tributos e apura o crédito de ICMS da nota fiscal (art. 23 da LC 123/2006) — com segregação de ST e impressão do resumo, 100% no navegador.",
+    "url": "https://silvioalbqrq.github.io/anexo-i-comercio-das/",
+    "categoria": "simples-iss",
+    "categoriaLabel": "ISS / Simples Nacional",
+    "tags": [
+      "Simples Nacional",
+      "DAS",
+      "Anexo I",
+      "ICMS",
+      "Crédito",
+      "Comércio"
+    ]
+  },
+  {
     "id": "consulta-cnae",
     "nome": "Consulta CNAE — Simples Nacional",
     "descricao": "Dashboard de enquadramento no Simples por CNAE (Subclasses IBGE 2.3, LC 123/06) — optante, ambíguo com Fator R, vedado e MEI, com análise de cartão CNPJ e simulador de alíquota efetiva.",

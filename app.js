@@ -318,9 +318,6 @@ document.querySelectorAll("[data-reveal]").forEach((link) => {
     const mostrandoTudo = el.textContent === full;
     el.textContent = mostrandoTudo ? short : full;
     link.textContent = mostrandoTudo ? "ver chave completa" : "ocultar";
-    if (link.getAttribute("data-reveal") === "ln-address") {
-      link.textContent = mostrandoTudo ? "ver invoice completa" : "ocultar";
-    }
   });
 });
 

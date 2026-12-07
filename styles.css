@@ -33,6 +33,8 @@ body {
   color: var(--ink);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  /* Normaliza o x-height entre a fonte web e o fallback: evita o salto de layout (CLS) no swap da Plus Jakarta Sans. */
+  font-size-adjust: from-font;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -192,6 +194,10 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-top: 14px;
+  /* <ul> semântico (contagem de itens para leitores de tela) sem marcadores. */
+  list-style: none;
+  margin-bottom: 0;
+  padding: 0;
 }
 .card {
   background: var(--card);
@@ -346,6 +352,9 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
 }
 .viewer:not([open]) { display: none; }
 .viewer::backdrop { background: rgba(10, 22, 36, .6); }
+/* Contém o scroll do modal e do backdrop para que rolar dentro do visualizador não "vaze" para a página por trás. */
+.viewer:modal { overscroll-behavior: contain; }
+.viewer::backdrop { overflow: hidden; overscroll-behavior: contain; }
 .viewer-bar {
   background: #fff;
   border: 1px solid var(--line);

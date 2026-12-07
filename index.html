@@ -6,11 +6,11 @@
   <title>Hub Fiscal — Canivete Suíço da Área Fiscal</title>
   <meta name="description" content="Hub Fiscal: portal corporativo que reúne ferramentas fiscais e tributárias — Reforma IBS/CBS, ICMS/CEST, Simples Nacional, ISS e conversores. Atualização automática via GitHub Pages." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://silvioalbqrq.github.io; connect-src 'self'; object-src 'none'; base-uri 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://silvioalbqrq.github.io; connect-src 'self'; object-src 'none'; base-uri 'none'" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261111-08" />
+  <link rel="stylesheet" href="styles.css?v=20261206-01" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f3a'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2'%3E%3Crect x='7' y='7' width='7' height='7' rx='1.5'/%3E%3Crect x='18' y='7' width='7' height='7' rx='1.5'/%3E%3Crect x='7' y='18' width='7' height='7' rx='1.5'/%3E%3C/g%3E%3Crect x='18' y='18' width='7' height='7' rx='1.5' fill='%2334d399'/%3E%3C/svg%3E" />
 </head>
 <body>
@@ -56,7 +56,7 @@
       </div>
     </section>
 
-    <section id="ferramentas" class="wrap panel painel-busca">
+    <search id="ferramentas" class="wrap panel painel-busca">
       <div class="painel-head">
         <div>
           <p class="eyebrow azul">Catálogo</p>
@@ -79,10 +79,10 @@
           <button class="chip" data-filter="estrategia" aria-pressed="false">Estratégia</button>
         </div>
       </div>
-    </section>
+    </search>
 
     <section class="wrap section" aria-label="Lista de ferramentas">
-      <div id="grid" class="grid"></div>
+      <ul id="grid" class="grid" role="list"></ul>
       <noscript><div class="empty"><h3>Ative o JavaScript</h3><p>Este portal carrega as ferramentas via <code>tools.json</code> no navegador. Sem JavaScript, acesse os repositórios em <a href="https://github.com/silvioalbqrq">github.com/silvioalbqrq</a>.</p></div></noscript>
       <div id="empty" class="empty" hidden>
         <h3>Nenhuma ferramenta encontrada</h3>
@@ -135,14 +135,14 @@
       </div>
       <div>
         <strong>Apoio</strong>
-        <p>Pix: <code class="donate-code" id="pix-chave" data-full="8eea81fc-cb40-4150-91fa-6ca829ada37f" title="8eea81fc-cb40-4150-91fa-6ca829ada37f">8eea81fc…da37f</code> <button class="btn btn-outline btn-sm" data-copy="pix-chave" data-copy-full="1" type="button">Copiar</button><br /><small><a href="#" data-reveal="pix-chave" class="reveal-link">ver chave completa</a></small></p>
+        <p>Pix: <code class="donate-code" id="pix-chave" data-full="8eea81fc-cb40-4150-91fa-6ca829ada37f" title="8eea81fc-cb40-4150-91fa-6ca829ada37f">8eea81fc…da37f</code> <button class="btn btn-outline btn-sm" data-copy="pix-chave" data-copy-full="1" type="button">Copiar</button><br /><small><a href="#" data-reveal="pix-chave" class="reveal-link" aria-expanded="false" aria-controls="pix-chave">ver chave completa</a></small></p>
       </div>
     </div>
     <div class="wrap footer-base"><small>© 2026 Hub Fiscal · Bases: EC 132/2023, LC 214/2025, LC 123/2006</small></div>
   </footer>
 
   <!-- Visualizador interno (iframe) -->
-  <dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
+  <dialog id="viewer" class="viewer" aria-labelledby="viewer-title" closedby="any">
     <div class="viewer-bar">
       <div class="viewer-title">
         <strong id="viewer-title">Ferramenta</strong>
@@ -151,7 +151,7 @@
       <div class="viewer-actions">
         <button id="viewer-reload" class="btn btn-soft btn-sm">Recarregar</button>
         <a id="viewer-open" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer">Nova aba</a>
-        <button id="viewer-close" class="btn btn-danger btn-sm">Fechar ✕</button>
+        <button id="viewer-close" class="btn btn-danger btn-sm" autofocus>Fechar ✕</button>
       </div>
     </div>
     <div class="viewer-body">
@@ -161,6 +161,6 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=20261201-01"></script>
+  <script src="app.js?v=20261206-01"></script>
 </body>
 </html>

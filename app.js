@@ -179,44 +179,76 @@ function filtrar() {
   return lista.sort((a, b) => (favoritos.has(b.id) ? 1 : 0) - (favoritos.has(a.id) ? 1 : 0));
 }
 
+function criarCard(t) {
+  // Montagem programática (sem innerHTML) evita tratar dados como HTML e segue o guia de segurança.
+  const item = document.createElement("li");
+  item.className = "card";
+
+  const top = document.createElement("div");
+  top.className = "card-top";
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = t.categoriaLabel || t.categoria;
+  const favBtn = document.createElement("button");
+  favBtn.className = "fav-btn";
+  favBtn.setAttribute("data-fav", "");
+  favBtn.setAttribute("aria-pressed", "false");
+  favBtn.setAttribute("title", "Favoritar ferramenta");
+  favBtn.textContent = "★";
+  top.append(badge, favBtn);
+
+  const h3 = document.createElement("h3");
+  h3.textContent = t.nome;
+  const p = document.createElement("p");
+  p.textContent = t.descricao;
+
+  const tagsBox = document.createElement("div");
+  tagsBox.className = "tags";
+  (t.tags || []).forEach((tag) => {
+    const s = document.createElement("span");
+    s.textContent = tag;
+    tagsBox.appendChild(s);
+  });
+
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+  const openBtn = document.createElement("button");
+  openBtn.className = "btn btn-primary";
+  openBtn.setAttribute("data-open", "");
+  openBtn.type = "button";
+  openBtn.textContent = "Abrir";
+  const ext = document.createElement("a");
+  ext.className = "btn btn-secondary";
+  ext.setAttribute("data-ext", "");
+  ext.target = "_blank";
+  ext.href = t.url;
+  ext.setAttribute("rel", "noopener noreferrer");
+  ext.setAttribute("aria-label", "Abrir " + t.nome + " em nova aba");
+  ext.textContent = "Nova aba";
+  actions.append(openBtn, ext);
+
+  const cardUrl = document.createElement("span");
+  cardUrl.className = "card-url";
+  cardUrl.textContent = t.url.replace("https://", "");
+
+  item.append(top, h3, p, tagsBox, actions, cardUrl);
+  return { item, favBtn, openBtn };
+}
+
 function render() {
   const lista = filtrar();
-  grid.innerHTML = "";
+  grid.replaceChildren();
   lista.forEach((t) => {
     if (!validarFerramenta(t)) return;
     const fav = favoritos.has(t.id);
-    const card = document.createElement("article");
-    card.className = "card";
-    card.innerHTML =
-      '<div class="card-top"><span class="badge"></span>' +
-      '<button class="fav-btn" data-fav aria-pressed="false" title="Favoritar ferramenta">★</button></div>' +
-      "<h3></h3><p></p>" +
-      '<div class="tags"></div>' +
-      '<div class="card-actions"><button class="btn btn-primary" data-open>Abrir</button>' +
-      '<a class="btn btn-secondary" data-ext target="_blank" rel="noopener">Nova aba</a></div>' +
-      '<span class="card-url"></span>';
-    card.querySelector(".badge").textContent = t.categoriaLabel || t.categoria;
-    card.querySelector("h3").textContent = t.nome;
-    card.querySelector("p").textContent = t.descricao;
-    const tagsBox = card.querySelector(".tags");
-    (t.tags || []).forEach((tag) => {
-      const s = document.createElement("span");
-      s.textContent = tag;
-      tagsBox.appendChild(s);
-    });
-    const favBtn = card.querySelector("[data-fav]");
+    const { item, favBtn, openBtn } = criarCard(t);
     favBtn.classList.toggle("active", fav);
     favBtn.setAttribute("aria-pressed", fav ? "true" : "false");
     favBtn.setAttribute("aria-label", (fav ? "Remover dos favoritos: " : "Favoritar: ") + t.nome);
     favBtn.setAttribute("title", fav ? "Remover dos favoritos" : "Favoritar ferramenta");
     favBtn.addEventListener("click", () => alternarFavorito(t, favBtn));
-    const ext = card.querySelector("[data-ext]");
-    ext.href = t.url;
-    ext.setAttribute("rel", "noopener noreferrer");
-    ext.setAttribute("aria-label", "Abrir " + t.nome + " em nova aba");
-    card.querySelector("[data-open]").addEventListener("click", () => abrirViewer(t));
-    card.querySelector(".card-url").textContent = t.url.replace("https://", "");
-    grid.appendChild(card);
+    openBtn.addEventListener("click", () => abrirViewer(t));
+    grid.appendChild(item);
   });
   const exibidos = grid.children.length;
   empty.hidden = exibidos > 0;
@@ -241,17 +273,15 @@ function abrirViewer(tool) {
   viewerLoading.style.display = "grid";
   viewerLoading.textContent = "Carregando " + tool.nome + "…";
   viewerFrame.src = tool.url;
-  document.body.style.overflow = "hidden";
   // <dialog> modal já prende o foco, responde ao Esc e deixa o fundo inerte.
+  // O scroll por trás é contido via CSS (overscroll-behavior em .viewer:modal e ::backdrop), sem mexer em html/body.
   viewer.showModal();
-  document.getElementById("viewer-close").focus();
 }
 
 function fecharViewer() {
   if (viewer.open) viewer.close();
   // Limpeza síncrona: o evento "close" do <dialog> não dispara em toda build do Chromium.
   viewerFrame.src = "about:blank"; // descarrega a ferramenta; src="" faria o iframe carregar o próprio Hub
-  document.body.style.overflow = "";
 }
 
 viewerFrame.addEventListener("load", () => {
@@ -260,6 +290,18 @@ viewerFrame.addEventListener("load", () => {
 document.getElementById("viewer-close").addEventListener("click", fecharViewer);
 viewer.addEventListener("cancel", fecharViewer); // Esc
 viewer.addEventListener("close", fecharViewer);
+
+// Light-dismiss (clique no backdrop) para navegadores sem suporte ao atributo closedby (ex.: Safari).
+if (!("closedBy" in HTMLDialogElement.prototype)) {
+  // Testa a posição do ponteiro, não event.target: o próprio <dialog> é alvo no padding e nos vãos entre filhos.
+  const foraDoDialog = (e, dialog) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let pressionouFora = false;
+  viewer.addEventListener("pointerdown", (e) => { pressionouFora = foraDoDialog(e, viewer); });
+  viewer.addEventListener("pointerup", (e) => { if (pressionouFora && foraDoDialog(e, viewer)) fecharViewer(); });
+}
 document.getElementById("viewer-reload").addEventListener("click", () => {
   try {
     viewerLoading.style.display = "grid";
@@ -318,6 +360,8 @@ document.querySelectorAll("[data-reveal]").forEach((link) => {
     const mostrandoTudo = el.textContent === full;
     el.textContent = mostrandoTudo ? short : full;
     link.textContent = mostrandoTudo ? "ver chave completa" : "ocultar";
+    link.setAttribute("aria-expanded", mostrandoTudo ? "false" : "true");
+    // Mantém o texto visível dentro do nome acessível (Label in Name).
   });
 });
 

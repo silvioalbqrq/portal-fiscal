@@ -453,8 +453,8 @@
   },
   {
     "id": "converter-md",
-    "nome": "Conversor para Markdown",
-    "descricao": "Converte PDF, DOCX, XLSX e HTML em .md limpo para LLMs e documentação (ponte para app Streamlit).",
+    "nome": "Conversor ⇄ Markdown",
+    "descricao": "Converte arquivos em .md limpo para LLMs/docs e .md de volta para PDF, Word, Excel e mais (ponte para app Streamlit).",
     "url": "https://silvioalbqrq.github.io/converter-md/",
     "categoria": "conversores",
     "categoriaLabel": "Conversores / Utilidades",

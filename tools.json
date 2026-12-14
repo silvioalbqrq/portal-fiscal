@@ -15,6 +15,23 @@
     ]
   },
   {
+    "id": "manual-emissao-dfe",
+    "nome": "Manual de Emissão de DFe",
+    "descricao": "Site interativo do manual de emissão de NF-e, NFC-e e NFS-e na Reforma IBS/CBS — Ato Conjunto RFB/CGIBS nº 12/2026: emissão, correção, cancelamento e eventos, com fechamento mensal e decisor rápido. Capítulos completos (incl. CT-e e MDF-e) em docs/ no repositório.",
+    "url": "https://silvioalbqrq.github.io/manual-emissao-dfe/",
+    "categoria": "reforma",
+    "categoriaLabel": "Reforma / IBS-CBS",
+    "tags": [
+      "Manual",
+      "Interativo",
+      "NF-e",
+      "NFC-e",
+      "NFS-e",
+      "Cancelamento",
+      "Ato 12/2026"
+    ]
+  },
+  {
     "id": "analise-xml-ibs-cbs",
     "nome": "Análise XML — IBS e CBS",
     "descricao": "Leitor de XML da NF-e com apuração de vBC, IBS (UF + Município) e CBS, itens por produto e exportação CSV.",

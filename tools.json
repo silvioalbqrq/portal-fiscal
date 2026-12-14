@@ -17,7 +17,7 @@
   {
     "id": "manual-emissao-dfe",
     "nome": "Manual de Emissão de DFe",
-    "descricao": "Site interativo do manual de emissão de NF-e, NFC-e e NFS-e na Reforma IBS/CBS — Ato Conjunto RFB/CGIBS nº 12/2026: emissão, correção, cancelamento e eventos, com fechamento mensal e decisor rápido. Capítulos completos (incl. CT-e e MDF-e) em docs/ no repositório.",
+    "descricao": "Site interativo do manual de emissão de NF-e, NFC-e, NFS-e, CT-e e MDF-e na Reforma IBS/CBS — Ato Conjunto RFB/CGIBS nº 12/2026: emissão, correção, cancelamento e eventos, com comparativo de prazos, fechamento mensal e decisor rápido.",
     "url": "https://silvioalbqrq.github.io/manual-emissao-dfe/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -27,6 +27,8 @@
       "NF-e",
       "NFC-e",
       "NFS-e",
+      "CT-e",
+      "MDF-e",
       "Cancelamento",
       "Ato 12/2026"
     ]

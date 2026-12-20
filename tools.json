@@ -130,6 +130,20 @@
     ]
   },
   {
+    "id": "codigo-tributacao-nacional",
+    "nome": "Consulta Tributação Nacional ↔ Atividade",
+    "descricao": "Do código de Tributação Nacional à atividade — e o contrário. Lista de Serviços Nacional (Anexo B, SNNFSe v1.01), 338 códigos, 100% local.",
+    "url": "https://silvioalbqrq.github.io/codigo-tributacao-nacional/",
+    "categoria": "consultas",
+    "categoriaLabel": "Consultas / Serviços",
+    "tags": [
+      "Tributação Nacional",
+      "NFSe",
+      "Serviços",
+      "Consulta"
+    ]
+  },
+  {
     "id": "alienacao-imovel",
     "nome": "Simulador tributário IBS / CBS — Imóveis",
     "descricao": "Alienação, locação mensal e hospedagem ≤90 dias — redutores de ajuste/social, alíquotas −50%/−70%/−40% (Dec. 12.955/26 e CGIBS 6).",

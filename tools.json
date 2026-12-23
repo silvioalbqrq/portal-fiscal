@@ -34,6 +34,24 @@
     ]
   },
   {
+    "id": "atos-conjuntos-rfb-cgibs",
+    "nome": "Atos Conjuntos RFB/CGIBS",
+    "descricao": "Análise didática dos Atos Conjuntos RFB/CGIBS nº 1 a 23 (mais nº 27 e a lacuna 24–26) e dos Atos Técnicos Conjuntos nº 1 a 17 — ficha, vigência, o que não muda, efeito no Simples e link oficial de cada ato. Cobrança de IBS/CBS só em 01/03/2027.",
+    "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/",
+    "categoria": "reforma",
+    "categoriaLabel": "Reforma / IBS-CBS",
+    "tags": [
+      "Atos Conjuntos",
+      "CGIBS",
+      "RFB",
+      "IBS",
+      "CBS",
+      "Split Payment",
+      "DeRE",
+      "Simples Nacional"
+    ]
+  },
+  {
     "id": "analise-xml-ibs-cbs",
     "nome": "Análise XML — IBS e CBS",
     "descricao": "Leitor de XML da NF-e com apuração de vBC, IBS (UF + Município) e CBS, itens por produto e exportação CSV.",

@@ -553,5 +553,21 @@
       "Créditos",
       "Teses"
     ]
+  },
+  {
+    "id": "reducao-beneficios-lc224",
+    "nome": "Redução de Benefícios Tributários — LC 224/2025",
+    "descricao": "Calculadora do corte linear de benefícios federais: 20% (LC 239/2026 sobre a LC 224/2025) nos 7 mecanismos do art. 4º, §4º — isenção, alíquotas, base, créditos e lucro presumido.",
+    "url": "https://silvioalbqrq.github.io/reducao-beneficios-lc224/",
+    "categoria": "estrategia",
+    "categoriaLabel": "Estratégia / Recuperação",
+    "tags": [
+      "LC 224/2025",
+      "LC 239/2026",
+      "Benefícios fiscais",
+      "Corte 20%",
+      "Lucro presumido",
+      "Calculadora"
+    ]
   }
 ]

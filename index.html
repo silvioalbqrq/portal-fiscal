@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hub Fiscal — Canivete Suíço da Área Fiscal</title>
-  <meta name="description" content="Hub Fiscal: portal corporativo que reúne ferramentas fiscais e tributárias — Reforma IBS/CBS, ICMS/CEST, Simples Nacional, ISS e conversores. Atualização automática via GitHub Pages." />
+  <meta name="description" content="Hub Fiscal: portal que reúne ferramentas fiscais e conjuntos de normas comentadas — Reforma IBS/CBS, Simples Nacional, ISS, ICMS/CEST, conversores, Atos Conjuntos RFB/CGIBS, Ajustes SINIEF e Resoluções CGSN. Atualização automática via GitHub Pages." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://silvioalbqrq.github.io; connect-src 'self'; object-src 'none'; base-uri 'none'" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261206-01" />
+  <link rel="stylesheet" href="styles.css?v=20261225-01" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f3a'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2'%3E%3Crect x='7' y='7' width='7' height='7' rx='1.5'/%3E%3Crect x='18' y='7' width='7' height='7' rx='1.5'/%3E%3Crect x='7' y='18' width='7' height='7' rx='1.5'/%3E%3C/g%3E%3Crect x='18' y='18' width='7' height='7' rx='1.5' fill='%2334d399'/%3E%3C/svg%3E" />
 </head>
 <body>
-  <a class="skip-link" href="#ferramentas">Pular para ferramentas</a>
+  <a class="skip-link" href="#ferramentas">Pular para o catálogo</a>
 
   <header class="topbar">
     <div class="wrap topbar-inner">
@@ -30,7 +30,8 @@
         <span class="brand-text">Hub<strong>Fiscal</strong></span>
       </a>
       <nav class="nav" aria-label="Navegação principal">
-        <a href="#ferramentas">Ferramentas</a>
+        <a href="#ferramentas" data-visao="ferramenta">Ferramentas</a>
+        <a href="#ferramentas" data-visao="norma">Normas</a>
         <a href="#como-funciona">Como atualiza</a>
         <a href="https://github.com/silvioalbqrq" target="_blank" rel="noopener">GitHub</a>
       </nav>
@@ -40,18 +41,19 @@
   <main id="topo">
     <section class="hero">
       <div class="wrap hero-inner">
-        <p class="eyebrow">Ferramentas fiscais</p>
-        <h1>Hub Fiscal: <span>várias ferramentas fiscais em um só portal</span></h1>
+        <p class="eyebrow">Ferramentas fiscais e normas</p>
+        <h1>Hub Fiscal: <span>ferramentas fiscais e normas em um só portal</span></h1>
         <p class="hero-sub">
-          Simuladores de IBS/CBS, ISS e Fator R, consultas e conversores.
-          São <strong><span id="hero-total">…</span> ferramentas</strong> que abrem a versão
+          Simuladores de IBS/CBS, ISS e Fator R, consultas e conversores — e os conjuntos
+          de normas comentadas (Atos Conjuntos, Ajustes SINIEF, Resoluções CGSN, CNPJ).
+          São <strong><span id="hero-total">…</span> itens</strong> que abrem a versão
           <strong>ao vivo</strong> do GitHub Pages — o Hub não duplica código: atualizou o
           repositório original, atualizou aqui.
         </p>
         <div class="hero-stats">
-          <div><strong id="stat-total">…</strong><span>ferramentas ativas</span></div>
+          <div><strong id="stat-ferramentas">…</strong><span>ferramentas ativas</span></div>
+          <div><strong id="stat-normas">…</strong><span>conjuntos de normas</span></div>
           <div><strong>100%</strong><span>client-side, sem servidor</span></div>
-          <div><strong>Auto</strong><span>sincronia com o Pages</span></div>
         </div>
       </div>
     </section>
@@ -60,16 +62,20 @@
       <div class="painel-head">
         <div>
           <p class="eyebrow azul">Catálogo</p>
-          <h2>Ferramentas</h2>
+          <h2 id="catalogo-titulo">Ferramentas</h2>
         </div>
-        <p id="resultado-info" class="painel-sub" aria-live="polite">Carregando ferramentas…</p>
+        <p id="resultado-info" class="painel-sub" aria-live="polite">Carregando itens…</p>
+      </div>
+      <div class="tipo-toggle" role="group" aria-label="Tipo de item do catálogo">
+        <button class="tipo-btn active" type="button" data-visao-btn="ferramenta" aria-pressed="true">Ferramentas <span id="seg-ferramentas">…</span></button>
+        <button class="tipo-btn" type="button" data-visao-btn="norma" aria-pressed="false">Normas <span id="seg-normas">…</span></button>
       </div>
       <div class="filtros">
         <div class="campo busca">
           <label for="busca">Buscar</label>
           <input id="busca" type="search" placeholder="Nome, tag ou uso… (ex: XML, ISS, DAS)" autocomplete="off" />
         </div>
-        <div class="filters" role="group" aria-label="Filtrar por categoria">
+        <div id="filtros-ferramentas" class="filters" role="group" aria-label="Filtrar ferramentas por categoria">
           <button class="chip active" data-filter="todos" aria-pressed="true">Todos <span id="count-todos">…</span></button>
           <button class="chip chip-fav" data-filter="favoritos" aria-pressed="false">Favoritos <span id="count-fav">0</span></button>
           <button class="chip" data-filter="reforma" aria-pressed="false">Reforma / IBS-CBS</button>
@@ -78,14 +84,21 @@
           <button class="chip" data-filter="conversores" aria-pressed="false">Conversores</button>
           <button class="chip" data-filter="estrategia" aria-pressed="false">Estratégia</button>
         </div>
+        <div id="filtros-normas" class="filters" role="group" aria-label="Filtrar normas por órgão emissor" hidden>
+          <button class="chip active" data-filter="todos" aria-pressed="true">Todos <span id="count-normas">…</span></button>
+          <button class="chip" data-filter="RFB/CGIBS" aria-pressed="false">RFB/CGIBS</button>
+          <button class="chip" data-filter="CONFAZ" aria-pressed="false">CONFAZ · SINIEF</button>
+          <button class="chip" data-filter="CGSN" aria-pressed="false">CGSN</button>
+          <button class="chip" data-filter="RFB/CNPJ" aria-pressed="false">RFB · CNPJ</button>
+        </div>
       </div>
     </search>
 
-    <section class="wrap section" aria-label="Lista de ferramentas">
+    <section class="wrap section" aria-label="Lista do catálogo">
       <ul id="grid" class="grid" role="list"></ul>
-      <noscript><div class="empty"><h3>Ative o JavaScript</h3><p>Este portal carrega as ferramentas via <code>tools.json</code> no navegador. Sem JavaScript, acesse os repositórios em <a href="https://github.com/silvioalbqrq">github.com/silvioalbqrq</a>.</p></div></noscript>
+      <noscript><div class="empty"><h3>Ative o JavaScript</h3><p>Este portal carrega os itens via <code>tools.json</code> no navegador. Sem JavaScript, acesse os repositórios em <a href="https://github.com/silvioalbqrq">github.com/silvioalbqrq</a>.</p></div></noscript>
       <div id="empty" class="empty" hidden>
-        <h3>Nenhuma ferramenta encontrada</h3>
+        <h3 id="empty-titulo">Nenhuma ferramenta encontrada</h3>
         <p>Ajuste a busca ou o filtro de categoria.</p>
         <button id="limpar" class="btn btn-soft">Limpar busca</button>
       </div>
@@ -112,8 +125,8 @@
         </article>
         <article>
           <span class="step-num">3</span>
-          <h3>Nova ferramenta em 1 linha</h3>
-          <p>Para o <span id="next-site">…</span>º site, adicione um bloco em <code>tools.json</code> e publique. Nenhuma alteração de layout é necessária. Favoritos ficam salvos no navegador (localStorage).</p>
+          <h3>Novo item em 1 bloco</h3>
+          <p>Para o <span id="next-site">…</span>º site, adicione um bloco em <code>tools.json</code> com <code>"tipo": "ferramenta"</code> ou <code>"norma"</code> (e <code>"orgao"</code>, se norma) e publique. Nenhuma alteração de layout é necessária. Favoritos ficam salvos no navegador (localStorage).</p>
         </article>
       </div>
     </section>
@@ -145,7 +158,7 @@
   <dialog id="viewer" class="viewer" aria-labelledby="viewer-title" closedby="any">
     <div class="viewer-bar">
       <div class="viewer-title">
-        <strong id="viewer-title">Ferramenta</strong>
+        <strong id="viewer-title">Item</strong>
         <small id="viewer-url"></small>
       </div>
       <div class="viewer-actions">
@@ -155,12 +168,12 @@
       </div>
     </div>
     <div class="viewer-body">
-      <div id="viewer-loading" class="viewer-loading">Carregando ferramenta…</div>
+      <div id="viewer-loading" class="viewer-loading">Carregando item…</div>
       <!-- allow-modals é necessário: 13 das 29 ferramentas usam alert/confirm/prompt. -->
-      <iframe id="viewer-frame" title="Visualizador da ferramenta" src="" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-modals allow-popups" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe id="viewer-frame" title="Visualizador do item" src="" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-modals allow-popups" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
   </dialog>
 
-  <script src="app.js?v=20261214-02"></script>
+  <script src="app.js?v=20261225-01"></script>
 </body>
 </html>

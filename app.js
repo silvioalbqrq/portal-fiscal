@@ -20,6 +20,7 @@ function validarFerramenta(t) {
   if (typeof t.nome !== "string" || !t.nome.trim()) return false;
   if (typeof t.url !== "string" || !isUrlSegura(t.url)) return false;
   if (typeof t.categoria !== "string" || !t.categoria.trim()) return false;
+  if (t.tipo !== undefined && t.tipo !== "ferramenta" && t.tipo !== "norma") return false;
   if (t.tags !== undefined && !Array.isArray(t.tags)) return false;
   return true;
 }
@@ -51,7 +52,13 @@ function debounce(fn, ms) {
 }
 
 let TOOLS = [];
+let visaoAtual = "ferramenta";
 let filtroAtual = "todos";
+
+// Itens antigos sem "tipo" contam como ferramenta (compatibilidade).
+function tipoDe(t) {
+  return t.tipo === "norma" ? "norma" : "ferramenta";
+}
 let favoritos = new Set();
 let falhouCarga = false;
 
@@ -95,7 +102,7 @@ function alternarFavorito(tool, botao) {
   botao.classList.toggle("active", fav);
   botao.setAttribute("aria-pressed", fav ? "true" : "false");
   botao.setAttribute("aria-label", (fav ? "Remover dos favoritos: " : "Favoritar: ") + tool.nome);
-  botao.setAttribute("title", fav ? "Remover dos favoritos" : "Favoritar ferramenta");
+  botao.setAttribute("title", fav ? "Remover dos favoritos" : "Favoritar");
   atualizarContadorFavoritos();
   if (filtroAtual === "favoritos") render();
 }
@@ -149,12 +156,18 @@ async function carregarFerramentas() {
 
 function atualizarContadores() {
   const total = TOOLS.length;
+  const nFerramentas = TOOLS.filter((t) => tipoDe(t) === "ferramenta").length;
+  const nNormas = total - nFerramentas;
   const setText = (id, valor) => {
     const el = document.getElementById(id);
     if (el) el.textContent = valor;
   };
-  setText("stat-total", total);
-  setText("count-todos", total);
+  setText("stat-ferramentas", nFerramentas);
+  setText("stat-normas", nNormas);
+  setText("seg-ferramentas", nFerramentas);
+  setText("seg-normas", nNormas);
+  setText("count-todos", nFerramentas);
+  setText("count-normas", nNormas);
   setText("hero-total", total);
   setText("repo-count", total);
   setText("next-site", total + 1);
@@ -167,12 +180,15 @@ function normalizar(s) {
 function filtrar() {
   const termo = normalizar(busca.value.trim());
   const lista = TOOLS.filter((t) => {
+    if (tipoDe(t) !== visaoAtual) return false;
     let okFiltro = true;
-    if (filtroAtual === "favoritos") okFiltro = favoritos.has(t.id);
+    if (visaoAtual === "norma") {
+      if (filtroAtual !== "todos") okFiltro = t.orgao === filtroAtual;
+    } else if (filtroAtual === "favoritos") okFiltro = favoritos.has(t.id);
     else if (filtroAtual !== "todos") okFiltro = t.categoria === filtroAtual;
     if (!okFiltro) return false;
     if (!termo) return true;
-    const alvo = normalizar(t.nome + " " + t.descricao + " " + t.url + " " + (t.tags || []).join(" ") + " " + (t.categoriaLabel || ""));
+    const alvo = normalizar(t.nome + " " + t.descricao + " " + t.url + " " + (t.tags || []).join(" ") + " " + (t.categoriaLabel || "") + " " + (t.orgao || "") + " " + (tipoDe(t) === "norma" ? "norma normas legislacao" : "ferramenta ferramentas"));
     return termo.split(/\s+/).every((p) => alvo.includes(p));
   });
   // favoritos (★) nas primeiras linhas; empate mantém o agrupamento do tools.json
@@ -181,19 +197,20 @@ function filtrar() {
 
 function criarCard(t) {
   // Montagem programática (sem innerHTML) evita tratar dados como HTML e segue o guia de segurança.
+  const ehNorma = tipoDe(t) === "norma";
   const item = document.createElement("li");
-  item.className = "card";
+  item.className = ehNorma ? "card card-norma" : "card";
 
   const top = document.createElement("div");
   top.className = "card-top";
   const badge = document.createElement("span");
-  badge.className = "badge";
-  badge.textContent = t.categoriaLabel || t.categoria;
+  badge.className = ehNorma ? "badge badge-norma" : "badge";
+  badge.textContent = ehNorma ? "Norma · " + (t.orgao || t.categoriaLabel || t.categoria) : (t.categoriaLabel || t.categoria);
   const favBtn = document.createElement("button");
   favBtn.className = "fav-btn";
   favBtn.setAttribute("data-fav", "");
   favBtn.setAttribute("aria-pressed", "false");
-  favBtn.setAttribute("title", "Favoritar ferramenta");
+  favBtn.setAttribute("title", "Favoritar");
   favBtn.textContent = "★";
   top.append(badge, favBtn);
 
@@ -216,7 +233,7 @@ function criarCard(t) {
   openBtn.className = "btn btn-primary";
   openBtn.setAttribute("data-open", "");
   openBtn.type = "button";
-  openBtn.textContent = "Abrir";
+  openBtn.textContent = ehNorma ? "Consultar norma" : "Abrir";
   const ext = document.createElement("a");
   ext.className = "btn btn-secondary";
   ext.setAttribute("data-ext", "");
@@ -245,20 +262,25 @@ function render() {
     favBtn.classList.toggle("active", fav);
     favBtn.setAttribute("aria-pressed", fav ? "true" : "false");
     favBtn.setAttribute("aria-label", (fav ? "Remover dos favoritos: " : "Favoritar: ") + t.nome);
-    favBtn.setAttribute("title", fav ? "Remover dos favoritos" : "Favoritar ferramenta");
+    favBtn.setAttribute("title", fav ? "Remover dos favoritos" : "Favoritar");
     favBtn.addEventListener("click", () => alternarFavorito(t, favBtn));
     openBtn.addEventListener("click", () => abrirViewer(t));
     grid.appendChild(item);
   });
   const exibidos = grid.children.length;
+  const rotulo = visaoAtual === "norma" ? "norma" : "ferramenta";
+  const doTipo = TOOLS.filter((t) => tipoDe(t) === visaoAtual).length;
   empty.hidden = exibidos > 0;
+  document.getElementById("empty-titulo").textContent = falhouCarga
+    ? "Não foi possível carregar"
+    : "Nenhuma " + rotulo + " encontrada";
   empty.querySelector("p").textContent = falhouCarga
-    ? "Não foi possível carregar a lista de ferramentas. Verifique a conexão e recarregue a página."
+    ? "Não foi possível carregar a lista. Verifique a conexão e recarregue a página."
     : filtroAtual === "favoritos" && !busca.value.trim()
-      ? "Você ainda não favoritou nenhuma ferramenta. Toque na estrela ★ de um card para fixá-lo aqui."
-      : "Ajuste a busca ou o filtro de categoria.";
+      ? "Você ainda não favoritou nenhum item. Toque na estrela ★ de um card para fixá-lo aqui."
+      : "Ajuste a busca ou o filtro.";
   atualizarContadorFavoritos();
-  resultadoInfo.textContent = "Exibindo " + exibidos + " de " + TOOLS.length + " ferramentas.";
+  resultadoInfo.textContent = "Exibindo " + exibidos + " de " + doTipo + (visaoAtual === "norma" ? " normas." : " ferramentas.");
 }
 
 function abrirViewer(tool) {
@@ -311,6 +333,35 @@ document.getElementById("viewer-reload").addEventListener("click", () => {
     console.warn("[Hub Fiscal] reload via src:", e && e.message);
     viewerFrame.src = viewerOpen.href;
   }
+});
+
+function setVisao(visao) {
+  visaoAtual = visao === "norma" ? "norma" : "ferramenta";
+  filtroAtual = "todos";
+  document.querySelectorAll("[data-visao-btn]").forEach((b) => {
+    const ativa = b.dataset.visaoBtn === visaoAtual;
+    b.classList.toggle("active", ativa);
+    b.setAttribute("aria-pressed", ativa ? "true" : "false");
+  });
+  document.getElementById("filtros-ferramentas").hidden = visaoAtual !== "ferramenta";
+  document.getElementById("filtros-normas").hidden = visaoAtual !== "norma";
+  document.querySelectorAll(".chip").forEach((c) => {
+    const ehTodos = c.dataset.filter === "todos" && !c.closest("#filtros-normas") === (visaoAtual === "ferramenta");
+    c.classList.toggle("active", ehTodos);
+    c.setAttribute("aria-pressed", ehTodos ? "true" : "false");
+  });
+  document.getElementById("catalogo-titulo").textContent = visaoAtual === "norma" ? "Normas e legislação" : "Ferramentas";
+  busca.placeholder = visaoAtual === "norma" ? "Nome, órgão ou tema… (ex: SINIEF, CGSN, DAS)" : "Nome, tag ou uso… (ex: XML, ISS, DAS)";
+  render();
+}
+
+document.querySelectorAll("[data-visao-btn]").forEach((btn) => {
+  btn.addEventListener("click", () => setVisao(btn.dataset.visaoBtn));
+});
+
+// Links da nav apenas trocam a visão; a âncora continua rolando até o catálogo.
+document.querySelectorAll("[data-visao]").forEach((link) => {
+  link.addEventListener("click", () => setVisao(link.dataset.visao));
 });
 
 document.querySelectorAll(".chip").forEach((chip) => {

@@ -1,6 +1,6 @@
 # Hub Fiscal — Canivete Suíço da Área Fiscal
 
-Portal corporativo que reúne as ferramentas fiscais do GitHub Pages em um só lugar.
+Portal que reúne as ferramentas fiscais e os conjuntos de normas comentadas do GitHub Pages em um só lugar, em duas visões: **Ferramentas** e **Normas**.
 
 **Regra de ouro:** o Hub não copia código. Cada card abre a URL oficial ao vivo
 (`iframe` interno + botão nova aba). Atualizou o repositório original no GitHub Pages,
@@ -8,7 +8,7 @@ atualizou aqui automaticamente.
 
 ## A lista oficial é `tools.json`
 
-Um bloco por ferramenta (`id`, `nome`, `descricao`, `url`, `categoria`, `categoriaLabel`, `tags`).
+Um bloco por item (`id`, `nome`, `descricao`, `url`, `categoria`, `categoriaLabel`, `tipo`, `tags`). `tipo` é `"ferramenta"` (padrão) ou `"norma"`; nas normas, `orgao` (`RFB/CGIBS`, `CONFAZ`, `CGSN`, `RFB/CNPJ`) alimenta o filtro por emissor da visão Normas.
 A ordem do arquivo é a ordem dos cards; favoritos ficam nas primeiras linhas.
 Nenhuma outra parte do projeto repete essa lista.
 

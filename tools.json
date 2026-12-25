@@ -6,6 +6,7 @@
     "url": "https://silvioalbqrq.github.io/danfe-reforma-nt2026-010/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "ferramenta",
     "tags": [
       "DANFE",
       "NF-e",
@@ -21,6 +22,7 @@
     "url": "https://silvioalbqrq.github.io/manual-emissao-dfe/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "ferramenta",
     "tags": [
       "Manual",
       "Interativo",
@@ -40,6 +42,7 @@
     "url": "https://silvioalbqrq.github.io/AnaliseXML-IBSeCBS/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "ferramenta",
     "tags": [
       "Reforma",
       "XML",
@@ -55,6 +58,7 @@
     "url": "https://silvioalbqrq.github.io/calculadora-regime-regular/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "ferramenta",
     "tags": [
       "Calculadora",
       "IBS",
@@ -71,6 +75,7 @@
     "url": "https://silvioalbqrq.github.io/calculadora-simples/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "ferramenta",
     "tags": [
       "Calculadora",
       "IBS",
@@ -89,6 +94,7 @@
     "url": "https://silvioalbqrq.github.io/consulta-tributacao-ncm/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "ferramenta",
     "tags": [
       "IBS",
       "CBS",
@@ -107,6 +113,7 @@
     "url": "https://silvioalbqrq.github.io/cst-cclasstrib/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "ferramenta",
     "tags": [
       "CST",
       "cClassTrib",
@@ -122,6 +129,7 @@
     "url": "https://silvioalbqrq.github.io/LC116-NBS/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "ferramenta",
     "tags": [
       "ISS",
       "LC 116",
@@ -136,6 +144,7 @@
     "url": "https://silvioalbqrq.github.io/codigo-tributacao-nacional/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas / Serviços",
+    "tipo": "ferramenta",
     "tags": [
       "Tributação Nacional",
       "NFSe",
@@ -150,6 +159,7 @@
     "url": "https://silvioalbqrq.github.io/alienacao-imovel/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "ferramenta",
     "tags": [
       "Imóveis",
       "Alienação",
@@ -166,6 +176,7 @@
     "url": "https://silvioalbqrq.github.io/TaxReform/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "ferramenta",
     "tags": [
       "Simples",
       "DAS",
@@ -180,6 +191,7 @@
     "url": "https://silvioalbqrq.github.io/fator-r/",
     "categoria": "simples-iss",
     "categoriaLabel": "ISS / Simples Nacional",
+    "tipo": "ferramenta",
     "tags": [
       "Fator R",
       "Simples",
@@ -194,6 +206,7 @@
     "url": "https://silvioalbqrq.github.io/aliquota-sn/",
     "categoria": "simples-iss",
     "categoriaLabel": "ISS / Simples Nacional",
+    "tipo": "ferramenta",
     "tags": [
       "Simples",
       "NFS-e",
@@ -211,6 +224,7 @@
     "url": "https://silvioalbqrq.github.io/ImportadorNFSe/",
     "categoria": "simples-iss",
     "categoriaLabel": "ISS / Simples Nacional",
+    "tipo": "ferramenta",
     "tags": [
       "NFS-e",
       "ISS",
@@ -227,6 +241,7 @@
     "url": "https://silvioalbqrq.github.io/alterar-situacao-adn/",
     "categoria": "simples-iss",
     "categoriaLabel": "ISS / Simples Nacional",
+    "tipo": "ferramenta",
     "tags": [
       "NFS-e",
       "XML",
@@ -242,6 +257,7 @@
     "url": "https://silvioalbqrq.github.io/danfse-web/",
     "categoria": "simples-iss",
     "categoriaLabel": "ISS / Simples Nacional",
+    "tipo": "ferramenta",
     "tags": [
       "NFS-e",
       "DANFSe",
@@ -259,6 +275,7 @@
     "url": "https://silvioalbqrq.github.io/iss-fixo/",
     "categoria": "simples-iss",
     "categoriaLabel": "ISS / Simples Nacional",
+    "tipo": "ferramenta",
     "tags": [
       "ISS Fixo",
       "Municipal",
@@ -272,6 +289,7 @@
     "url": "https://silvioalbqrq.github.io/ICMS-Ceara-por-NCM/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
+    "tipo": "ferramenta",
     "tags": [
       "ICMS",
       "NCM",
@@ -288,6 +306,7 @@
     "url": "https://silvioalbqrq.github.io/baixar-xml-nfe/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
+    "tipo": "ferramenta",
     "tags": [
       "NF-e",
       "XML",
@@ -303,6 +322,7 @@
     "url": "https://silvioalbqrq.github.io/identificador-regime-crt/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
+    "tipo": "ferramenta",
     "tags": [
       "CRT",
       "XML",
@@ -318,6 +338,7 @@
     "url": "https://silvioalbqrq.github.io/PIS-COFINS-Monofasico-por-NCM/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
+    "tipo": "ferramenta",
     "tags": [
       "PIS",
       "COFINS",
@@ -334,6 +355,7 @@
     "url": "https://silvioalbqrq.github.io/sitram-consulta-nfe/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
+    "tipo": "ferramenta",
     "tags": [
       "SITRAM",
       "SEFAZ-CE",
@@ -348,6 +370,7 @@
     "url": "https://silvioalbqrq.github.io/consulta-ncm/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
+    "tipo": "ferramenta",
     "tags": [
       "NCM",
       "TIPI",
@@ -362,6 +385,7 @@
     "url": "https://silvioalbqrq.github.io/consulta-cest/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
+    "tipo": "ferramenta",
     "tags": [
       "CEST",
       "NCM",
@@ -376,6 +400,7 @@
     "url": "https://silvioalbqrq.github.io/anexo-i-comercio-das/",
     "categoria": "simples-iss",
     "categoriaLabel": "ISS / Simples Nacional",
+    "tipo": "ferramenta",
     "tags": [
       "Simples Nacional",
       "DAS",
@@ -392,6 +417,7 @@
     "url": "https://silvioalbqrq.github.io/consulta-cnae/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
+    "tipo": "ferramenta",
     "tags": [
       "CNAE",
       "Simples",
@@ -406,6 +432,7 @@
     "url": "https://silvioalbqrq.github.io/consulta-cfop/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
+    "tipo": "ferramenta",
     "tags": [
       "CFOP",
       "NF-e",
@@ -419,6 +446,8 @@
     "url": "https://silvioalbqrq.github.io/Anexo-viii-CNPJ/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas / CNPJ",
+    "tipo": "norma",
+    "orgao": "RFB/CNPJ",
     "tags": [
       "CNPJ",
       "Anexo VIII",
@@ -434,6 +463,7 @@
     "url": "https://silvioalbqrq.github.io/reducao-beneficios-lc224/",
     "categoria": "estrategia",
     "categoriaLabel": "Estratégia / Recuperação",
+    "tipo": "ferramenta",
     "tags": [
       "LC 224/2025",
       "LC 239/2026",
@@ -450,6 +480,8 @@
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "norma",
+    "orgao": "RFB/CGIBS",
     "tags": [
       "Atos Conjuntos",
       "CGIBS",
@@ -468,6 +500,8 @@
     "url": "https://silvioalbqrq.github.io/ajustes-sinief-2026/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
+    "tipo": "norma",
+    "orgao": "CONFAZ",
     "tags": [
       "SINIEF",
       "CONFAZ",
@@ -480,11 +514,13 @@
   },
   {
     "id": "resolucoes-cgsn-2026",
-    "nome": "Resoluções CGSN de 2026",
+    "nome": "Resoluções CGSN em Foco",
     "descricao": "Análise didática das Resoluções CGSN nº 185 a 199/2026 (Simples Nacional) — ficha, ementa literal, o que muda e o que não muda, vigência, quem é afetado e fontes oficiais. Cobrança de IBS/CBS só em 01/03/2027.",
     "url": "https://silvioalbqrq.github.io/cgsn-simples-nacional/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
+    "tipo": "norma",
+    "orgao": "CGSN",
     "tags": [
       "CGSN",
       "Simples Nacional",
@@ -502,6 +538,7 @@
     "url": "https://silvioalbqrq.github.io/conversorXML-Excel/",
     "categoria": "conversores",
     "categoriaLabel": "Conversores / Utilidades",
+    "tipo": "ferramenta",
     "tags": [
       "XML",
       "Excel",
@@ -516,6 +553,7 @@
     "url": "https://silvioalbqrq.github.io/converter-csv-excel/",
     "categoria": "conversores",
     "categoriaLabel": "Conversores / Utilidades",
+    "tipo": "ferramenta",
     "tags": [
       "CSV",
       "Excel",
@@ -529,6 +567,7 @@
     "url": "https://silvioalbqrq.github.io/DocConvert/",
     "categoria": "conversores",
     "categoriaLabel": "Conversores / Utilidades",
+    "tipo": "ferramenta",
     "tags": [
       "PDF",
       "PDF/A",
@@ -542,6 +581,7 @@
     "url": "https://silvioalbqrq.github.io/converter-md/",
     "categoria": "conversores",
     "categoriaLabel": "Conversores / Utilidades",
+    "tipo": "ferramenta",
     "tags": [
       "Markdown",
       "Documentos",
@@ -555,6 +595,7 @@
     "url": "https://silvioalbqrq.github.io/50-Segmentos/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "ferramenta",
     "tags": [
       "E-book",
       "Setores",
@@ -568,6 +609,7 @@
     "url": "https://silvioalbqrq.github.io/Tributacao-Dentista/",
     "categoria": "simples-iss",
     "categoriaLabel": "ISS / Simples Nacional",
+    "tipo": "ferramenta",
     "tags": [
       "Odonto",
       "Lucro Presumido",
@@ -581,6 +623,7 @@
     "url": "https://silvioalbqrq.github.io/60-Oportunidades/",
     "categoria": "estrategia",
     "categoriaLabel": "Estratégia / Recuperação",
+    "tipo": "ferramenta",
     "tags": [
       "Planejamento",
       "Créditos",

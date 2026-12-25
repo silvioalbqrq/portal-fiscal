@@ -181,6 +181,21 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
 .chip.active { background: var(--navy); border-color: var(--navy); color: #fff; }
 .chip-fav.active { background: var(--emerald-soft); border-color: #c7ecd9; color: #067a54; }
 .chip span { font-variant-numeric: tabular-nums; opacity: .75; }
+.tipo-toggle {
+  display: inline-flex; gap: 4px; margin-top: 16px; padding: 4px;
+  background: var(--blue-soft); border: 1px solid var(--line); border-radius: 11px;
+}
+.tipo-btn {
+  min-height: 38px; padding: 0 16px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--muted);
+  font-size: .8rem; font-weight: 800; cursor: pointer;
+  transition: background .18s, color .18s;
+}
+.tipo-btn:hover { color: var(--navy); }
+.tipo-btn.active { background: var(--navy); color: #fff; }
+.tipo-btn span { font-variant-numeric: tabular-nums; opacity: .75; }
+.badge-norma { background: var(--emerald-soft); color: #067a54; }
+.card-norma { border-color: #bfe6d3; }
 
 /* ---------- seções, grid e cards ---------- */
 

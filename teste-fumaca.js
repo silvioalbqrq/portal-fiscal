@@ -54,7 +54,7 @@ servidor.listen(0, "127.0.0.1", () => {
   chrome.on("close", () => {
     clearTimeout(prazo);
     servidor.close();
-    const esperado = JSON.parse(fs.readFileSync(path.join(RAIZ, "tools.json"), "utf8")).length;
+    const esperado = JSON.parse(fs.readFileSync(path.join(RAIZ, "tools.json"), "utf8")).filter((t) => t.tipo !== "norma").length;
     const cards = (dom.match(/class="card"/g) || []).length;
     const erros = [];
     if (cards !== esperado) erros.push(cards + " cards para " + esperado + " ferramentas em tools.json");

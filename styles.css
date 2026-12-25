@@ -8,7 +8,7 @@
   --emerald-light: #34d399;
   --emerald-soft: #e7f7f1;
   --ink: #152033;
-  --muted: #5f6f85;
+  --muted: #47596f;
   --line: #dfe7f1;
   --bg: #e4ecf6;
   --card: #ffffff;
@@ -117,7 +117,7 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
   margin: 0;
 }
 .hero .eyebrow { margin-bottom: 6px; }
-.eyebrow.azul { color: var(--blue); margin-bottom: 6px; }
+.eyebrow.azul { color: var(--blue-dark); margin-bottom: 6px; }
 .hero h1 {
   margin: 0;
   font-size: clamp(1.8rem, 2.6vw, 2.35rem);
@@ -233,6 +233,11 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
   transition: border-color .18s, box-shadow .18s, transform .18s;
   content-visibility: auto;
   contain-intrinsic-size: auto 280px;
+  contain: layout style;
+}
+.section-como, .footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }
 .card:hover {
   border-color: #bcd0ea;

@@ -252,12 +252,24 @@ function criarCard(t) {
   return { item, favBtn, openBtn };
 }
 
-function render() {
+let renderSeq = 0;
+
+async function cederThread() {
+  if ("scheduler" in window && window.scheduler.yield) await window.scheduler.yield();
+  else await new Promise((r) => setTimeout(r, 0));
+}
+
+async function render() {
+  // Sequência impede que uma renderização antiga (busca rápida) sobrescreva a nova.
+  const meu = ++renderSeq;
   const lista = filtrar();
-  // Fragmento: uma única inserção no DOM, sem recalcular layout a cada card.
-  const frag = document.createDocumentFragment();
-  lista.forEach((t) => {
-    if (!validarFerramenta(t)) return;
+  grid.replaceChildren();
+  // Lotes de 12 em fragmentos: uma inserção por lote, com respiro entre lotes para não travar a thread.
+  let frag = document.createDocumentFragment();
+  let exibidos = 0;
+  for (let i = 0; i < lista.length; i++) {
+    const t = lista[i];
+    if (!validarFerramenta(t)) continue;
     const fav = favoritos.has(t.id);
     const { item, favBtn, openBtn } = criarCard(t);
     favBtn.classList.toggle("active", fav);
@@ -267,9 +279,16 @@ function render() {
     favBtn.addEventListener("click", () => alternarFavorito(t, favBtn));
     openBtn.addEventListener("click", () => abrirViewer(t));
     frag.appendChild(item);
-  });
-  grid.replaceChildren(frag);
-  const exibidos = grid.children.length;
+    exibidos++;
+    if (exibidos % 12 === 0 && i < lista.length - 1) {
+      grid.appendChild(frag);
+      frag = document.createDocumentFragment();
+      await cederThread();
+      if (meu !== renderSeq) return;
+    }
+  }
+  if (meu !== renderSeq) return;
+  grid.appendChild(frag);
   const rotulo = visaoAtual === "norma" ? "norma" : "ferramenta";
   const doTipo = TOOLS.filter((t) => tipoDe(t) === visaoAtual).length;
   empty.hidden = exibidos > 0;

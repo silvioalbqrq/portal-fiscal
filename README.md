@@ -15,7 +15,7 @@ Nenhuma outra parte do projeto repete essa lista.
 ## Publicar como `portal-fiscal` no GitHub Pages
 
 1. No GitHub, crie o repositório público `portal-fiscal`.
-2. Suba para a raiz: `index.html`, `styles.css`, `app.js`, `tools.json`.
+2. Suba para a raiz: `index.html`, `styles.css`, `app.js`, `tools.json` e `assets/fonts/plus-jakarta-latin.woff2` (fonte auto-hospedada e pré-carregada).
 3. Em **Settings → Pages → Deploy from branch → `main` / `/ (root)`**.
 4. Acesse `https://silvioalbqrq.github.io/portal-fiscal/`.
 5. Mudou `app.js` ou `styles.css`? Troque o `?v=` do link correspondente em `index.html`.

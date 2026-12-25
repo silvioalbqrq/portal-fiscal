@@ -254,7 +254,8 @@ function criarCard(t) {
 
 function render() {
   const lista = filtrar();
-  grid.replaceChildren();
+  // Fragmento: uma única inserção no DOM, sem recalcular layout a cada card.
+  const frag = document.createDocumentFragment();
   lista.forEach((t) => {
     if (!validarFerramenta(t)) return;
     const fav = favoritos.has(t.id);
@@ -265,8 +266,9 @@ function render() {
     favBtn.setAttribute("title", fav ? "Remover dos favoritos" : "Favoritar");
     favBtn.addEventListener("click", () => alternarFavorito(t, favBtn));
     openBtn.addEventListener("click", () => abrirViewer(t));
-    grid.appendChild(item);
+    frag.appendChild(item);
   });
+  grid.replaceChildren(frag);
   const exibidos = grid.children.length;
   const rotulo = visaoAtual === "norma" ? "norma" : "ferramenta";
   const doTipo = TOOLS.filter((t) => tipoDe(t) === visaoAtual).length;

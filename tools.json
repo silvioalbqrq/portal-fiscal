@@ -476,7 +476,7 @@
   {
     "id": "atos-conjuntos-rfb-cgibs",
     "nome": "Atos Conjuntos RFB/CGIBS",
-    "descricao": "Análise didática dos Atos Conjuntos RFB/CGIBS nº 1 a 23 (mais nº 27 e a lacuna 24–26) e dos Atos Técnicos Conjuntos nº 1 a 17 — ficha, vigência, o que não muda, efeito no Simples e link oficial de cada ato. Cobrança de IBS/CBS só em 01/03/2027.",
+    "descricao": "Análise didática dos Atos Conjuntos RFB/CGIBS nº 1 a 27, Atos Técnicos Conjuntos nº 1 a 17, Portarias Conjuntas da Reforma Tributária, outras normas, Notas Técnicas, Informes Técnicos e Diversos — ficha, vigência, o que não muda, efeito no Simples e link oficial. Cobrança de IBS/CBS só em 01/03/2027.",
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -490,7 +490,9 @@
       "CBS",
       "Split Payment",
       "DeRE",
-      "Simples Nacional"
+      "Simples Nacional",
+      "Portarias Conjuntas",
+      "Notas Técnicas"
     ]
   },
   {

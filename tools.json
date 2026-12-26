@@ -172,7 +172,7 @@
   {
     "id": "taxreform-das",
     "nome": "IBS/CBS Dentro ou Fora do DAS",
-    "descricao": "Simulador do Simples Nacional: RBT12 oficial, cronograma 2026–2033, alíquotas editáveis e parecer B2B.",
+    "descricao": "Simulador do Simples Nacional: RBT12 oficial, cronograma 2026–2033, alíquotas editáveis e parecer B2B. Nova aba com simulador mensal Simples puro × regime regular de IBS/CBS em 2027 (CBS 10,4% e IBS 0,1%), com cenários hipotéticos e ponto de equilíbrio.",
     "url": "https://silvioalbqrq.github.io/TaxReform/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -181,7 +181,8 @@
       "Simples",
       "DAS",
       "Híbrido",
-      "CGSN 186/26"
+      "CGSN 186/26",
+      "Regime Regular"
     ]
   },
   {

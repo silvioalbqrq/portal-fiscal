@@ -544,7 +544,7 @@
   {
     "id": "in-rfb-2055-2021",
     "nome": "IN RFB nº 2.055/2021 — Restituição, compensação e PUC da CBS",
-    "descricao": "Norma geral da Receita Federal sobre restituição, compensação, ressarcimento e reembolso de tributos federais, atualizada pela IN RFB nº 2.355/2026: o PUC usa o saldo escritural de PIS/Cofins de 31/12/2026 contra débitos próprios da CBS (arts. 56-A a 56-F), sem compensação cruzada. Sem efeito direto no Simples puro; cobrança da CBS só em 01/03/2027.",
+    "descricao": "Norma geral da Receita Federal sobre restituição, compensação, ressarcimento e reembolso de tributos federais, atualizada pela IN RFB nº 2.355/2026: o PUC usa o saldo escritural de PIS/Cofins de 31/12/2026 contra débitos próprios da CBS (arts. 56-A a 56-F), sem compensação cruzada. Inclui a retenção previdenciária de 11% na cessão de mão de obra e na empreitada: compensação/dedução e restituição do saldo (arts. 32, 33, 90 e 91). Sem efeito direto no Simples puro; cobrança da CBS só em 01/03/2027.",
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/outras-normas/in-rfb-2055-2021.html",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -561,7 +561,9 @@
       "PIS/Cofins",
       "PER/DCOMP",
       "2021",
-      "2026"
+      "2026",
+      "Retenção 11%",
+      "Previdenciária"
     ]
   },
   {

@@ -59,6 +59,13 @@ servidor.listen(0, "127.0.0.1", () => {
     const erros = [];
     if (cards !== esperado) erros.push(cards + " cards para " + esperado + " ferramentas em tools.json");
     if (dom.includes("Não foi possível carregar a lista")) erros.push("tools.json não carregou");
+    // Sub-abas por ano da visão Normas (2026 e 2027 sempre existem, mesmo vazias).
+    const normas = JSON.parse(fs.readFileSync(path.join(RAIZ, "tools.json"), "utf8")).filter((t) => t.tipo === "norma");
+    const semAno = normas.filter((t) => !Number.isInteger(t.anoPublicacao)).map((t) => t.id);
+    if (semAno.length) erros.push("normas sem anoPublicacao: " + semAno.join(", "));
+    ["Todos os anos", "2026", "2027"].forEach((rotulo) => {
+      if (!dom.includes(rotulo)) erros.push("sub-aba de ano ausente no DOM: " + rotulo);
+    });
     if (erros.length) {
       console.error("FALHOU: " + erros.join("; "));
       process.exit(1);

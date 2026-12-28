@@ -189,6 +189,20 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
 .chip.active { background: var(--navy); border-color: var(--navy); color: #fff; }
 .chip-fav.active { background: var(--emerald-soft); border-color: #c7ecd9; color: #067a54; }
 .chip span { font-variant-numeric: tabular-nums; opacity: .75; }
+.anos-normas {
+  flex: 1 1 100%;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding-top: 12px; border-top: 1px dashed var(--line);
+}
+.anos-normas[hidden] { display: none; }
+.anos-label {
+  font-size: .68rem; font-weight: 700; color: var(--navy);
+  letter-spacing: .02em; text-transform: uppercase;
+}
+.chip-ano { border-radius: 999px; }
+.chip-ano.active { background: #067a54; border-color: #067a54; color: #fff; }
+.chip-ano:hover { border-color: #067a54; color: #067a54; }
+.chip-ano.active:hover { color: #fff; }
 .tipo-toggle {
   display: inline-flex; gap: 4px; margin-top: 16px; padding: 4px;
   background: var(--blue-soft); border: 1px solid var(--line); border-radius: 11px;

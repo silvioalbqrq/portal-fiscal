@@ -21,6 +21,8 @@ function validarFerramenta(t) {
   if (typeof t.url !== "string" || !isUrlSegura(t.url)) return false;
   if (typeof t.categoria !== "string" || !t.categoria.trim()) return false;
   if (t.tipo !== undefined && t.tipo !== "ferramenta" && t.tipo !== "norma") return false;
+  if (t.anoPublicacao !== undefined &&
+      (!Number.isInteger(t.anoPublicacao) || t.anoPublicacao < 1900 || t.anoPublicacao > 2100)) return false;
   if (t.tags !== undefined && !Array.isArray(t.tags)) return false;
   return true;
 }
@@ -54,6 +56,7 @@ function debounce(fn, ms) {
 let TOOLS = [];
 let visaoAtual = "ferramenta";
 let filtroAtual = "todos";
+let anoAtual = "todos"; // sub-aba de ano da visão Normas ("todos" ou ano de publicação)
 
 // Itens antigos sem "tipo" contam como ferramenta (compatibilidade).
 function tipoDe(t) {
@@ -168,9 +171,47 @@ function atualizarContadores() {
   setText("seg-normas", nNormas);
   setText("count-todos", nFerramentas);
   setText("count-normas", nNormas);
+  construirSubabasAnos();
   setText("hero-total", total);
   setText("repo-count", total);
   setText("next-site", total + 1);
+}
+
+// Sub-abas por ano de publicação das normas: 2026 e 2027 sempre existem
+// (2027 começa vazia, pronta para a primeira norma do ano); anos futuros
+// entram sozinhos a partir do "anoPublicacao" de cada card em tools.json.
+function construirSubabasAnos() {
+  const caixa = document.getElementById("subabas-anos");
+  if (!caixa) return;
+  const normas = TOOLS.filter((t) => tipoDe(t) === "norma");
+  const anos = new Set([2026, 2027]);
+  normas.forEach((t) => { if (Number.isInteger(t.anoPublicacao)) anos.add(t.anoPublicacao); });
+  const ordenados = Array.from(anos).sort((a, b) => a - b);
+  caixa.replaceChildren();
+  const criar = (valor, rotulo, total) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip chip-ano" + (anoAtual === valor ? " active" : "");
+    btn.dataset.ano = valor;
+    btn.setAttribute("aria-pressed", anoAtual === valor ? "true" : "false");
+    btn.append(document.createTextNode(rotulo + " "));
+    const cont = document.createElement("span");
+    cont.textContent = total;
+    btn.appendChild(cont);
+    btn.addEventListener("click", () => {
+      anoAtual = valor;
+      caixa.querySelectorAll(".chip-ano").forEach((c) => {
+        const ativa = c.dataset.ano === anoAtual;
+        c.classList.toggle("active", ativa);
+        c.setAttribute("aria-pressed", ativa ? "true" : "false");
+      });
+      render();
+    });
+    caixa.appendChild(btn);
+  };
+  criar("todos", "Todos os anos", normas.length);
+  ordenados.forEach((ano) =>
+    criar(String(ano), String(ano), normas.filter((t) => t.anoPublicacao === ano).length));
 }
 
 function normalizar(s) {
@@ -184,11 +225,12 @@ function filtrar() {
     let okFiltro = true;
     if (visaoAtual === "norma") {
       if (filtroAtual !== "todos") okFiltro = t.orgao === filtroAtual;
+      if (okFiltro && anoAtual !== "todos") okFiltro = t.anoPublicacao === Number(anoAtual);
     } else if (filtroAtual === "favoritos") okFiltro = favoritos.has(t.id);
     else if (filtroAtual !== "todos") okFiltro = t.categoria === filtroAtual;
     if (!okFiltro) return false;
     if (!termo) return true;
-    const alvo = normalizar(t.nome + " " + t.descricao + " " + t.url + " " + (t.tags || []).join(" ") + " " + (t.categoriaLabel || "") + " " + (t.orgao || "") + " " + (tipoDe(t) === "norma" ? "norma normas legislacao" : "ferramenta ferramentas"));
+    const alvo = normalizar(t.nome + " " + t.descricao + " " + t.url + " " + (t.tags || []).join(" ") + " " + (t.categoriaLabel || "") + " " + (t.orgao || "") + " " + (t.anoPublicacao || "") + " " + (tipoDe(t) === "norma" ? "norma normas legislacao" : "ferramenta ferramentas"));
     return termo.split(/\s+/).every((p) => alvo.includes(p));
   });
   // favoritos (★) nas primeiras linhas; empate mantém o agrupamento do tools.json
@@ -205,7 +247,9 @@ function criarCard(t) {
   top.className = "card-top";
   const badge = document.createElement("span");
   badge.className = ehNorma ? "badge badge-norma" : "badge";
-  badge.textContent = ehNorma ? "Norma · " + (t.orgao || t.categoriaLabel || t.categoria) : (t.categoriaLabel || t.categoria);
+  badge.textContent = ehNorma
+    ? "Norma · " + (t.orgao || t.categoriaLabel || t.categoria) + (t.anoPublicacao ? " · " + t.anoPublicacao : "")
+    : (t.categoriaLabel || t.categoria);
   const favBtn = document.createElement("button");
   favBtn.className = "fav-btn";
   favBtn.setAttribute("data-fav", "");
@@ -292,16 +336,25 @@ async function render() {
   const rotulo = visaoAtual === "norma" ? "norma" : "ferramenta";
   const doTipo = TOOLS.filter((t) => tipoDe(t) === visaoAtual).length;
   empty.hidden = exibidos > 0;
+  const anoVazio = visaoAtual === "norma" && anoAtual !== "todos" &&
+    !TOOLS.some((t) => tipoDe(t) === "norma" && t.anoPublicacao === Number(anoAtual));
   document.getElementById("empty-titulo").textContent = falhouCarga
     ? "Não foi possível carregar"
-    : "Nenhuma " + rotulo + " encontrada";
+    : anoVazio && !busca.value.trim() && filtroAtual === "todos"
+      ? "Nenhuma norma de " + anoAtual + " ainda"
+      : "Nenhuma " + rotulo + " encontrada";
   empty.querySelector("p").textContent = falhouCarga
     ? "Não foi possível carregar a lista. Verifique a conexão e recarregue a página."
-    : filtroAtual === "favoritos" && !busca.value.trim()
+    : anoVazio && !busca.value.trim() && filtroAtual === "todos"
+      ? "A sub-aba de " + anoAtual + " já está pronta: quando a primeira legislação publicada em " + anoAtual + " entrar no catálogo, ela aparece aqui. Por enquanto, veja as normas de 2026."
+      : filtroAtual === "favoritos" && !busca.value.trim()
       ? "Você ainda não favoritou nenhum item. Toque na estrela ★ de um card para fixá-lo aqui."
       : "Ajuste a busca ou o filtro.";
   atualizarContadorFavoritos();
-  resultadoInfo.textContent = "Exibindo " + exibidos + " de " + doTipo + (visaoAtual === "norma" ? " normas." : " ferramentas.");
+  resultadoInfo.textContent = "Exibindo " + exibidos + " de " + doTipo +
+    (visaoAtual === "norma"
+      ? " normas" + (anoAtual !== "todos" ? " · ano de publicação " + anoAtual : "") + "."
+      : " ferramentas.");
 }
 
 function abrirViewer(tool) {
@@ -359,6 +412,8 @@ document.getElementById("viewer-reload").addEventListener("click", () => {
 function setVisao(visao) {
   visaoAtual = visao === "norma" ? "norma" : "ferramenta";
   filtroAtual = "todos";
+  anoAtual = "todos";
+  construirSubabasAnos();
   document.querySelectorAll("[data-visao-btn]").forEach((b) => {
     const ativa = b.dataset.visaoBtn === visaoAtual;
     b.classList.toggle("active", ativa);
@@ -366,13 +421,14 @@ function setVisao(visao) {
   });
   document.getElementById("filtros-ferramentas").hidden = visaoAtual !== "ferramenta";
   document.getElementById("filtros-normas").hidden = visaoAtual !== "norma";
-  document.querySelectorAll(".chip").forEach((c) => {
+  document.getElementById("anos-normas").hidden = visaoAtual !== "norma";
+  document.querySelectorAll(".chip[data-filter]").forEach((c) => {
     const ehTodos = c.dataset.filter === "todos" && !c.closest("#filtros-normas") === (visaoAtual === "ferramenta");
     c.classList.toggle("active", ehTodos);
     c.setAttribute("aria-pressed", ehTodos ? "true" : "false");
   });
   document.getElementById("catalogo-titulo").textContent = visaoAtual === "norma" ? "Normas e legislação" : "Ferramentas";
-  busca.placeholder = visaoAtual === "norma" ? "Nome, órgão ou tema… (ex: SINIEF, CGSN, DAS)" : "Nome, tag ou uso… (ex: XML, ISS, DAS)";
+  busca.placeholder = visaoAtual === "norma" ? "Nome, órgão, ano ou tema… (ex: Dirbi, SINIEF, 2026)" : "Nome, tag ou uso… (ex: XML, ISS, DAS)";
   render();
 }
 
@@ -385,9 +441,9 @@ document.querySelectorAll("[data-visao]").forEach((link) => {
   link.addEventListener("click", () => setVisao(link.dataset.visao));
 });
 
-document.querySelectorAll(".chip").forEach((chip) => {
+document.querySelectorAll(".chip[data-filter]").forEach((chip) => {
   chip.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach((c) => {
+    chip.closest(".filters").querySelectorAll(".chip[data-filter]").forEach((c) => {
       c.classList.remove("active");
       c.setAttribute("aria-pressed", "false");
     });
@@ -400,6 +456,14 @@ document.querySelectorAll(".chip").forEach((chip) => {
 busca.addEventListener("input", debounce(render, 150));
 document.getElementById("limpar").addEventListener("click", () => {
   busca.value = "";
+  filtroAtual = "todos";
+  anoAtual = "todos";
+  construirSubabasAnos();
+  document.querySelectorAll(".chip[data-filter]").forEach((c) => {
+    const ehTodos = c.dataset.filter === "todos" && !c.closest("#filtros-normas") === (visaoAtual === "ferramenta");
+    c.classList.toggle("active", ehTodos);
+    c.setAttribute("aria-pressed", ehTodos ? "true" : "false");
+  });
   render();
   busca.focus();
 });

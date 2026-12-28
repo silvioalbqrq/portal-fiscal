@@ -443,18 +443,20 @@
   {
     "id": "anexo-viii-cnpj",
     "nome": "Tabela de Documentos e Orientações — Inscrição, Alteração e Baixa no CNPJ",
-    "descricao": "Anexo VIII da IN RFB 20119/2022 — 85 registros por Natureza Jurídica com data do evento, ato exigido e base legal com link direto ao artigo.",
+    "descricao": "Anexo II da IN RFB nº 2.333/2026 (ex-Anexo VIII da IN RFB nº 2.119/2022) — 85 registros por Natureza Jurídica com data do evento, ato exigido e base legal com link direto ao artigo.",
     "url": "https://silvioalbqrq.github.io/Anexo-viii-CNPJ/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas / CNPJ",
     "tipo": "norma",
     "orgao": "RFB/CNPJ",
+    "anoPublicacao": 2026,
     "tags": [
       "CNPJ",
       "Anexo VIII",
       "IN RFB",
       "Natureza Jurídica",
-      "Consulta"
+      "Consulta",
+      "2026"
     ]
   },
   {
@@ -483,6 +485,7 @@
     "categoriaLabel": "Reforma / IBS-CBS",
     "tipo": "norma",
     "orgao": "RFB/CGIBS",
+    "anoPublicacao": 2026,
     "tags": [
       "Atos Conjuntos",
       "CGIBS",
@@ -493,7 +496,28 @@
       "DeRE",
       "Simples Nacional",
       "Portarias Conjuntas",
-      "Notas Técnicas"
+      "Notas Técnicas",
+      "2026"
+    ]
+  },
+  {
+    "id": "in-rfb-2353-2026",
+    "nome": "IN RFB nº 2.353/2026 — Dirbi, 211 itens e CBS",
+    "descricao": "Dirbi ampliada de 173 para 211 itens: 38 benefícios novos (174 a 211) a informar desde o período de janeiro/2027, CBS entra nos itens antigos e PIS/Cofins são ajustados à reforma. Dispensa do Simples e do MEI, exceção da CPRB, prazos, multas e exemplos práticos. Entrega de janeiro/2027 até 20/03/2027; janeiro e fevereiro de CBS a confirmar pelo marco de 01/03/2027.",
+    "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/outras-normas/in-rfb-2353-2026.html",
+    "categoria": "reforma",
+    "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "norma",
+    "orgao": "RFB",
+    "anoPublicacao": 2026,
+    "tags": [
+      "IN RFB",
+      "Dirbi",
+      "Benefícios fiscais",
+      "CBS",
+      "Simples Nacional",
+      "CPRB",
+      "2026"
     ]
   },
   {
@@ -505,6 +529,7 @@
     "categoriaLabel": "Reforma / IBS-CBS",
     "tipo": "norma",
     "orgao": "RFB",
+    "anoPublicacao": 2026,
     "tags": [
       "IN RFB",
       "Retenções",
@@ -512,7 +537,8 @@
       "CSLL",
       "Simples Nacional",
       "PIS/Cofins",
-      "2027"
+      "2027",
+      "2026"
     ]
   },
   {
@@ -524,6 +550,7 @@
     "categoriaLabel": "Consultas",
     "tipo": "norma",
     "orgao": "CONFAZ",
+    "anoPublicacao": 2026,
     "tags": [
       "SINIEF",
       "CONFAZ",
@@ -543,6 +570,7 @@
     "categoriaLabel": "Consultas",
     "tipo": "norma",
     "orgao": "CGSN",
+    "anoPublicacao": 2026,
     "tags": [
       "CGSN",
       "Simples Nacional",
@@ -550,7 +578,8 @@
       "IBS",
       "CBS",
       "MEI",
-      "DOU"
+      "DOU",
+      "2026"
     ]
   },
   {

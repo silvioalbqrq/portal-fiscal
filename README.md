@@ -8,7 +8,7 @@ atualizou aqui automaticamente.
 
 ## A lista oficial é `tools.json`
 
-Um bloco por item (`id`, `nome`, `descricao`, `url`, `categoria`, `categoriaLabel`, `tipo`, `tags`). `tipo` é `"ferramenta"` (padrão) ou `"norma"`; nas normas, `orgao` (`RFB/CGIBS`, `CONFAZ`, `CGSN`, `RFB/CNPJ`) alimenta o filtro por emissor da visão Normas.
+Um bloco por item (`id`, `nome`, `descricao`, `url`, `categoria`, `categoriaLabel`, `tipo`, `tags`). `tipo` é `"ferramenta"` (padrão) ou `"norma"`; nas normas, `orgao` (`RFB/CGIBS`, `RFB`, `CONFAZ`, `CGSN`, `RFB/CNPJ`) alimenta o filtro por emissor da visão Normas e `anoPublicacao` (ex.: `2026`) alimenta as **sub-abas por ano de publicação** (2026 e 2027 sempre existem; anos seguintes entram sozinhos a partir do campo). O ano também aparece no selo do card. Atualizado em 28/12/2026, com o card da IN RFB nº 2.353/2026 (Dirbi) na sub-aba 2026.
 A ordem do arquivo é a ordem dos cards; favoritos ficam nas primeiras linhas.
 Nenhuma outra parte do projeto repete essa lista.
 

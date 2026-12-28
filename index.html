@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hub Fiscal — Canivete Suíço da Área Fiscal</title>
-  <meta name="description" content="Hub Fiscal: portal que reúne ferramentas fiscais e conjuntos de normas comentadas — Reforma IBS/CBS, Simples Nacional, ISS, ICMS/CEST, conversores, Atos Conjuntos RFB/CGIBS, Ajustes SINIEF e Resoluções CGSN. Atualização automática via GitHub Pages." />
+  <meta name="description" content="Hub Fiscal: portal que reúne ferramentas fiscais e conjuntos de normas comentadas — Reforma IBS/CBS, Simples Nacional, ISS, ICMS/CEST, conversores, Atos Conjuntos RFB/CGIBS, Instruções Normativas da RFB, Ajustes SINIEF e Resoluções CGSN, organizados por ano de publicação. Atualização automática via GitHub Pages." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://silvioalbqrq.github.io; connect-src 'self'; object-src 'none'; base-uri 'none'" />
   <link rel="preload" href="assets/fonts/plus-jakarta-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261225-03" />
-  <script defer src="app.js?v=20261225-03"></script>
+  <link rel="stylesheet" href="styles.css?v=20261228-01" />
+  <script defer src="app.js?v=20261228-01"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f3a'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2'%3E%3Crect x='7' y='7' width='7' height='7' rx='1.5'/%3E%3Crect x='18' y='7' width='7' height='7' rx='1.5'/%3E%3Crect x='7' y='18' width='7' height='7' rx='1.5'/%3E%3C/g%3E%3Crect x='18' y='18' width='7' height='7' rx='1.5' fill='%2334d399'/%3E%3C/svg%3E" />
 </head>
 <body>
@@ -44,14 +44,14 @@
         <h1>Hub Fiscal: <span>ferramentas fiscais e normas em um só portal</span></h1>
         <p class="hero-sub">
           Simuladores de IBS/CBS, ISS e Fator R, consultas e conversores — e os conjuntos
-          de normas comentadas (Atos Conjuntos, Ajustes SINIEF, Resoluções CGSN, CNPJ).
+          de normas comentadas (Atos Conjuntos, INs da RFB, Ajustes SINIEF, Resoluções CGSN, CNPJ), com sub-abas por ano de publicação.
           São <strong><span id="hero-total">…</span> itens</strong> que abrem a versão
           <strong>ao vivo</strong> do GitHub Pages — o Hub não duplica código: atualizou o
           repositório original, atualizou aqui.
         </p>
         <div class="hero-stats">
           <div><strong id="stat-ferramentas">…</strong><span>ferramentas ativas</span></div>
-          <div><strong id="stat-normas">…</strong><span>conjuntos de normas</span></div>
+          <div><strong id="stat-normas">…</strong><span>normas e conjuntos</span></div>
           <div><strong>100%</strong><span>client-side, sem servidor</span></div>
         </div>
       </div>
@@ -86,9 +86,14 @@
         <div id="filtros-normas" class="filters" role="group" aria-label="Filtrar normas por órgão emissor" hidden>
           <button class="chip active" data-filter="todos" aria-pressed="true">Todos <span id="count-normas">…</span></button>
           <button class="chip" data-filter="RFB/CGIBS" aria-pressed="false">RFB/CGIBS</button>
+          <button class="chip" data-filter="RFB" aria-pressed="false">RFB</button>
           <button class="chip" data-filter="CONFAZ" aria-pressed="false">CONFAZ · SINIEF</button>
           <button class="chip" data-filter="CGSN" aria-pressed="false">CGSN</button>
           <button class="chip" data-filter="RFB/CNPJ" aria-pressed="false">RFB · CNPJ</button>
+        </div>
+        <div id="anos-normas" class="anos-normas" hidden>
+          <span class="anos-label" id="anos-label">Sub-abas por ano de publicação</span>
+          <div id="subabas-anos" class="filters" role="group" aria-labelledby="anos-label"></div>
         </div>
       </div>
     </search>
@@ -125,7 +130,7 @@
         <article>
           <span class="step-num">3</span>
           <h3>Novo item em 1 bloco</h3>
-          <p>Para o <span id="next-site">…</span>º site, adicione um bloco em <code>tools.json</code> com <code>"tipo": "ferramenta"</code> ou <code>"norma"</code> (e <code>"orgao"</code>, se norma) e publique. Nenhuma alteração de layout é necessária. Favoritos ficam salvos no navegador (localStorage).</p>
+          <p>Para o <span id="next-site">…</span>º site, adicione um bloco em <code>tools.json</code> com <code>"tipo": "ferramenta"</code> ou <code>"norma"</code> (e <code>"orgao"</code> e <code>"anoPublicacao"</code>, se norma — o ano alimenta as sub-abas 2026, 2027 e seguintes) e publique. Nenhuma alteração de layout é necessária. Favoritos ficam salvos no navegador (localStorage).</p>
         </article>
       </div>
     </section>
@@ -150,7 +155,7 @@
         <p>Pix: <code class="donate-code" id="pix-chave" data-full="8eea81fc-cb40-4150-91fa-6ca829ada37f" title="8eea81fc-cb40-4150-91fa-6ca829ada37f">8eea81fc…da37f</code> <button class="btn btn-outline btn-sm" data-copy="pix-chave" data-copy-full="1" type="button">Copiar</button><br /><small><a href="#" data-reveal="pix-chave" class="reveal-link" aria-expanded="false" aria-controls="pix-chave">ver chave completa</a></small></p>
       </div>
     </div>
-    <div class="wrap footer-base"><small>© 2026 Hub Fiscal · Bases: EC 132/2023, LC 214/2025, LC 123/2006</small></div>
+    <div class="wrap footer-base"><small>© 2026 Hub Fiscal · Atualizado em 28/12/2026 · Bases: EC 132/2023, LC 214/2025, LC 123/2006</small></div>
   </footer>
 
   <!-- Visualizador interno (iframe) -->

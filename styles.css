@@ -316,6 +316,9 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
 
 /* ---------- vazio ---------- */
 
+/* Grade vazia (ex.: sub-aba de ano sem normas) não reserva altura:
+   o estado vazio aparece logo abaixo dos filtros. */
+.grid:empty { min-height: 0; margin-top: 0; }
 .empty {
   text-align: center;
   background: var(--card);

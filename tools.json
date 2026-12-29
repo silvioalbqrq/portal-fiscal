@@ -2,7 +2,7 @@
   {
     "id": "danfe-reforma-nt2026",
     "nome": "DANFE Reforma Tributária (NT 2026.010)",
-    "descricao": "XML → DANFE no layout da Reforma: bloco Total IBS/CBS/IS, cClassTrib por item, CRT do emitente e validação da chave, 100% local.",
+    "descricao": "XML → DANFE no layout da Reforma: bloco Total IBS/CBS/IS, cClassTrib por item, Simples (gTribSN), contribuinte exclusivo sem IE, valor líquido, split payment e lote de XMLs, 100% local.",
     "url": "https://silvioalbqrq.github.io/danfe-reforma-nt2026-010/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -54,7 +54,7 @@
   {
     "id": "calculadora-regime-regular",
     "nome": "Calculadora CBS e IBS — Regime Regular",
-    "descricao": "Calcula CBS, IBS estadual e IBS municipal de uma operação pelo motor oficial que a Receita Federal publicou em código aberto: CST, cClassTrib, NCM/NBS, alíquotas da data e memória de cálculo.",
+    "descricao": "Calcula CBS, IBS estadual/municipal e Imposto Seletivo com motor local no navegador (API RTC/Serpro local opcional): CST, cClassTrib, NCM/NBS e memória de cálculo.",
     "url": "https://silvioalbqrq.github.io/calculadora-regime-regular/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -63,8 +63,8 @@
       "Calculadora",
       "IBS",
       "CBS",
-      "Motor oficial",
-      "Receita Federal",
+      "Imposto Seletivo",
+      "Motor local",
       "LC 214/2025"
     ]
   },
@@ -109,7 +109,7 @@
   {
     "id": "cst-cclasstrib",
     "nome": "Consulta CST × cClassTrib (IBS/CBS)",
-    "descricao": "Busca única por CST, cClassTrib, NCM/NBS ou descrição do produto — 18 CSTs, 164 classificações e 10.522 NCMs, com filtros, detalhe e exportação CSV/JSON.",
+    "descricao": "Busca por CST, cClassTrib, NCM/NBS ou descrição — 18 CSTs e base de busca no snapshot IT 2025.002 v1.70 (173 códigos); a v1.80, com 182 códigos e 179 vigentes, está registrada na página do site dos atos. Filtros, detalhe e exportação CSV/JSON.",
     "url": "https://silvioalbqrq.github.io/cst-cclasstrib/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -172,7 +172,7 @@
   {
     "id": "taxreform-das",
     "nome": "IBS/CBS Dentro ou Fora do DAS",
-    "descricao": "Simulador do Simples Nacional: RBT12 oficial, cronograma 2026–2033, alíquotas editáveis e parecer B2B. Nova aba com simulador mensal Simples puro × regime regular de IBS/CBS em 2027 (CBS 10,4% e IBS 0,1%), com cenários hipotéticos e ponto de equilíbrio.",
+    "descricao": "Simulador do Simples Nacional: RBT12, cronograma 2026–2033 e aba mensal Simples puro × regime regular. Padrão 2027 com CBS 10,4% e IBS 0,1% (Resolução do Senado nº 61/2026), cobrança a partir de 01/03/2027. Atualizado em 29/12/2026.",
     "url": "https://silvioalbqrq.github.io/TaxReform/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -203,7 +203,7 @@
   {
     "id": "aliquota-simples",
     "nome": "Alíquota Simples — NFS-e",
-    "descricao": "Calcula a aliquota efetiva do Simples Nacional para o campo Valor aproximado dos tributos da NFS-e. Importa o extrato PGDAS-D ou calculo manual, por atividade e anexo, com tabelas 2026 e Simples hibrido 2027-2028.",
+    "descricao": "Alíquota nominal do Simples para o campo da NFS-e e alíquota efetiva para conferência do DAS. Importa PGDAS-D ou cálculo manual; tabelas 2026 e Simples híbrido 2027–2028.",
     "url": "https://silvioalbqrq.github.io/aliquota-sn/",
     "categoria": "simples-iss",
     "categoriaLabel": "ISS / Simples Nacional",
@@ -286,7 +286,7 @@
   {
     "id": "icms-ceara-ncm",
     "nome": "ICMS Ceará por NCM — Consulta e Leitor de XML",
-    "descricao": "Tributação do ICMS-CE por NCM (base SISCOEX + camada de vigência 2026): busca por código/descrição, leitor de XML NF-e/NFC-e (arquivo, pasta, ZIP) com totais ICMS sem ST/ST e ISS manual, e seção Atualizações 2026. 100% local.",
+    "descricao": "Tributação do ICMS-CE por NCM, base SISCOEX de 08/2023: busca por código/descrição, leitor de XML NF-e/NFC-e com totais e seção de atualizações. 100% local.",
     "url": "https://silvioalbqrq.github.io/ICMS-Ceara-por-NCM/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
@@ -303,7 +303,7 @@
   {
     "id": "central-dfe",
     "nome": "Central DFe — Baixar XML NF-e",
-    "descricao": "Central multi-empresa: baixa XML da SEFAZ por chave, lote ou planilha xlsx/csv/txt, importa XMLs de pasta/zip e exporta DANFE e Excel.",
+    "descricao": "Central multi-empresa para baixar XML da SEFAZ e exportar DANFE/Excel. A página pública é demonstração sem backend; o uso real é local, com backend e certificado A1.",
     "url": "https://silvioalbqrq.github.io/baixar-xml-nfe/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
@@ -319,7 +319,7 @@
   {
     "id": "identificador-crt",
     "nome": "Identificador de Regime — CRT",
-    "descricao": "Lê a tag CRT do XML da NF-e/NFC-e e identifica Simples, excesso sublimite, Presumido, Real e MEI, com totais e CSV.",
+    "descricao": "Identifica o regime pelo CRT + tpRegimeIBSCBS e pelos grupos do Simples da NT 2026.005 (cAtivSN, gTribSN/gIBSSN/gCBSSN); Presumido × Real é só indício pelo PIS. Totais e CSV.",
     "url": "https://silvioalbqrq.github.io/identificador-regime-crt/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
@@ -367,7 +367,7 @@
   {
     "id": "consulta-ncm",
     "nome": "Consulta NCM × TIPI",
-    "descricao": "Painel NCM × TIPI (Decreto 11.158/2022 até ADE RFB 001/2026) — 15.653 linhas, busca por código/descrição, filtro por alíquota, EX e NT, com exportação CSV, 100% local.",
+    "descricao": "Painel NCM × TIPI (Decreto 11.158/2022, ADE RFB 001/2026 + IT 2.40/Gecex 926) — busca por código/descrição, filtro por alíquota, EX e NT, com exportação CSV, 100% local.",
     "url": "https://silvioalbqrq.github.io/consulta-ncm/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
@@ -382,7 +382,7 @@
   {
     "id": "consulta-cest",
     "nome": "Consulta CEST & NCM",
-    "descricao": "Localiza o CEST a partir da NCM ou descrição — 1.032 registros dos Anexos II a XXVI do Convênio ICMS 142/18, até Conv. 95/24, com exportação CSV.",
+    "descricao": "Localiza o CEST a partir da NCM ou descrição — 1.035 registros dos Anexos II a XXVI do Convênio ICMS 142/18, até Conv. 107/26, com exportação CSV.",
     "url": "https://silvioalbqrq.github.io/consulta-cest/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
@@ -680,15 +680,15 @@
   },
   {
     "id": "docconvert",
-    "nome": "DocConvert — PDF/A & Compressor",
-    "descricao": "Imagem → PDF/A, compressão real de PDF e mesclagem com metadados. Tudo 100% no navegador.",
+    "nome": "DocConvert — PDF para Arquivamento & Compressor",
+    "descricao": "Imagem → PDF com boas práticas de arquivamento (sem certificação PDF/A validada), compressão de PDF e mesclagem com metadados. Tudo 100% no navegador.",
     "url": "https://silvioalbqrq.github.io/DocConvert/",
     "categoria": "conversores",
     "categoriaLabel": "Conversores / Utilidades",
     "tipo": "ferramenta",
     "tags": [
       "PDF",
-      "PDF/A",
+      "Arquivamento",
       "Arquivo"
     ]
   },
@@ -709,7 +709,7 @@
   {
     "id": "50-segmentos",
     "nome": "50 Segmentos na Reforma",
-    "descricao": "E-book setorial: impacto prático de IBS, CBS e IS em mais de 50 setores, com cronograma e regimes diferenciados.",
+    "descricao": "E-book setorial da Reforma (50+ setores), conteúdo anterior ao adiamento: cobrança de CBS/IBS só em 01/03/2027, Simples puro sem destaque obrigatório até 28/02/2027 e alíquotas de 2027 de CBS 10,4% + IBS 0,1%; estimativas do material são de referência plena.",
     "url": "https://silvioalbqrq.github.io/50-Segmentos/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",

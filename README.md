@@ -8,7 +8,7 @@ atualizou aqui automaticamente.
 
 ## A lista oficial é `tools.json`
 
-Um bloco por item (`id`, `nome`, `descricao`, `url`, `categoria`, `categoriaLabel`, `tipo`, `tags`). `tipo` é `"ferramenta"` (padrão) ou `"norma"`; nas normas, `orgao` (`RFB/CGIBS`, `RFB`, `CONFAZ`, `CGSN`, `RFB/CNPJ`) alimenta o filtro por emissor da visão Normas e `anoPublicacao` (ex.: `2026`) alimenta as **sub-abas por ano de publicação** (2026 e 2027 sempre existem; anos seguintes entram sozinhos a partir do campo). O ano também aparece no selo do card. Atualizado em 28/12/2026, com o card da IN RFB nº 2.353/2026 (Dirbi) na sub-aba 2026.
+Um bloco por item (`id`, `nome`, `descricao`, `url`, `categoria`, `categoriaLabel`, `tipo`, `tags`). `tipo` é `"ferramenta"` (padrão) ou `"norma"`; nas normas, `orgao` (`RFB/CGIBS`, `RFB`, `CONFAZ`, `CGSN`, `Congresso Nacional`, `Senado Federal`, `CARF`, `RFB/CNPJ`) alimenta o filtro por emissor da visão Normas e `anoPublicacao` (ex.: `2026`) alimenta as **sub-abas por ano de publicação** (2026 e 2027 sempre existem; anos seguintes entram sozinhos a partir do campo). O ano também aparece no selo do card. Atualizado em 30/12/2026, com os cards da Lei nº 15.588/2026 e da Resolução do Senado Federal nº 61/2026 na sub-aba 2026 e os filtros de órgão Congresso Nacional, Senado Federal e CARF.
 A ordem do arquivo é a ordem dos cards; favoritos ficam nas primeiras linhas.
 Nenhuma outra parte do projeto repete essa lista.
 

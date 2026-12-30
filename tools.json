@@ -665,6 +665,49 @@
   ]
  },
  {
+  "id": "lei-15588-2026",
+  "nome": "Lei nº 15.588/2026 — Imposto Seletivo, Cide-Digital e CSLL",
+  "descricao": "Alíquotas do Imposto Seletivo para 2027, com cobrança a partir de 01/03/2027; Cide-Digital de 5% sobre a comissão do marketplace, com efeitos de 01/04/2027; e CSLL de bancos. Incorporou a MP nº 1.399/2026. Incluído em 30/12/2026.",
+  "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/outras-normas/lei-15588-2026.html",
+  "categoria": "reforma",
+  "categoriaLabel": "Reforma / IBS-CBS",
+  "tipo": "norma",
+  "orgao": "Congresso Nacional",
+  "anoPublicacao": 2026,
+  "tags": [
+   "Lei",
+   "Imposto Seletivo",
+   "Cide-Digital",
+   "CSLL",
+   "Marketplace",
+   "MP 1.399/2026",
+   "2027",
+   "2026"
+  ]
+ },
+ {
+  "id": "resolucao-senado-61-2026",
+  "nome": "Resolução do Senado Federal nº 61/2026 — Alíquotas de referência CBS/IBS",
+  "descricao": "Alíquota de referência da CBS de 10,5%, com alíquota-padrão de 10,4% e IBS de 0,1% em 2027; redutor de 39,7% nas compras governamentais. Simples Nacional e MEI fora da alíquota-padrão. Incluído em 30/12/2026.",
+  "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/outras-normas/resolucao-senado-61-2026.html",
+  "categoria": "reforma",
+  "categoriaLabel": "Reforma / IBS-CBS",
+  "tipo": "norma",
+  "orgao": "Senado Federal",
+  "anoPublicacao": 2026,
+  "tags": [
+   "Senado Federal",
+   "Alíquota de referência",
+   "CBS",
+   "IBS",
+   "Compras governamentais",
+   "Simples Nacional",
+   "MEI",
+   "2027",
+   "2026"
+  ]
+ },
+ {
   "id": "conversor-xml-excel",
   "nome": "Conversor XML → Excel",
   "descricao": "Processa NFe (55) e NFCe (65) em lote, com CST IBS/CBS, agrupamento por produto e exportação .xlsx.",

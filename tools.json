@@ -2,7 +2,7 @@
   {
     "id": "danfe-reforma-nt2026",
     "nome": "DANFE Reforma Tributária (NT 2026.010)",
-    "descricao": "XML → DANFE no layout da Reforma: bloco Total IBS/CBS/IS, cClassTrib por item, Simples (gTribSN), contribuinte exclusivo sem IE, valor líquido, split payment e lote de XMLs, 100% local. Atualizado em 29/12/2026: NT 2025.002-RTC v1.62, IT 2025.002 v1.80 e marco de cobrança em 01/03/2027.",
+    "descricao": "XML → DANFE no layout da Reforma: bloco Total IBS/CBS/IS, cClassTrib por item, Simples (gTribSN), contribuinte exclusivo sem IE, valor líquido, split payment e lote de XMLs, 100% local. Atualizado em 30/12/2026: NT 2025.002-RTC v1.62, IT 2025.002 v1.80, marco de cobrança em 01/03/2027 e suspensão no Simples até 28/02/2027 pela Resolução CGSN nº 200/2026.",
     "url": "https://silvioalbqrq.github.io/danfe-reforma-nt2026-010/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -56,7 +56,7 @@
   {
     "id": "calculadora-regime-regular",
     "nome": "Calculadora CBS e IBS — Regime Regular",
-    "descricao": "Calcula CBS, IBS estadual/municipal e Imposto Seletivo com motor local no navegador (API RTC/Serpro local opcional): CST (tabela de 18 CSTs), cClassTrib, NCM/NBS e memória de cálculo. Padrão 2027 com CBS 10,4% + IBS 0,1% e cobrança a partir de 01/03/2027. Atualizado em 29/12/2026.",
+    "descricao": "Calcula CBS, IBS estadual/municipal e Imposto Seletivo com motor local no navegador (API RTC/Serpro local opcional): CST (tabela de 18 CSTs), cClassTrib, NCM/NBS e memória de cálculo. Padrão 2027 com CBS 10,4% + IBS 0,1% e cobrança a partir de 01/03/2027, com eficácia da opção suspensa até 28/02/2027 pela Resolução CGSN nº 200/2026. Atualizado em 30/12/2026.",
     "url": "https://silvioalbqrq.github.io/calculadora-regime-regular/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -178,7 +178,7 @@
   {
     "id": "taxreform-das",
     "nome": "IBS/CBS Dentro ou Fora do DAS",
-    "descricao": "Simulador do Simples Nacional: RBT12, cronograma 2026–2033 e aba mensal Simples puro × regime regular. Padrão 2027 com CBS 10,4% e IBS 0,1% (Resolução do Senado nº 61/2026), cobrança a partir de 01/03/2027. Atualizado em 29/12/2026.",
+    "descricao": "Simulador do Simples Nacional: RBT12, cronograma 2026–2033 e aba mensal Simples puro × regime regular. Padrão 2027 com CBS 10,4% e IBS 0,1% (Resolução do Senado nº 61/2026), cobrança a partir de 01/03/2027; suspensão de jan./fev. de 2027 pela Resolução CGSN nº 200/2026. Atualizado em 30/12/2026.",
     "url": "https://silvioalbqrq.github.io/TaxReform/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -209,7 +209,7 @@
   {
     "id": "aliquota-simples",
     "nome": "Alíquota Simples — NFS-e",
-    "descricao": "Alíquota nominal do Simples para o campo da NFS-e × alíquota efetiva para conferência do DAS. Importa PGDAS-D ou cálculo manual; tabelas 2026, Simples híbrido 2027–2028 e orientação para jan./fev. de 2027, antes do marco de 01/03/2027. Atualizado em 29/12/2026.",
+    "descricao": "Alíquota nominal do Simples para o campo da NFS-e × alíquota efetiva para conferência do DAS. Importa PGDAS-D ou cálculo manual; tabelas 2026, Simples híbrido 2027–2028 e DAS de jan./fev. de 2027 pela regra de 2026 (Resolução CGSN nº 200/2026), antes do marco de 01/03/2027. Atualizado em 30/12/2026.",
     "url": "https://silvioalbqrq.github.io/aliquota-sn/",
     "categoria": "simples-iss",
     "categoriaLabel": "ISS / Simples Nacional",
@@ -327,7 +327,7 @@
   {
     "id": "identificador-crt",
     "nome": "Identificador de Regime — CRT",
-    "descricao": "Identifica o regime pelo CRT + tpRegimeIBSCBS e pelos grupos do Simples da NT 2026.005 (cAtivSN, gTribSN/gIBSSN/gCBSSN); Presumido × Real é só indício pelo PIS. Totais e CSV. Atualizado em 29/12/2026: marco de 01/03/2027 e alíquotas de 2027 (CBS 10,4% + IBS 0,1%).",
+    "descricao": "Identifica o regime pelo CRT + tpRegimeIBSCBS e pelos grupos do Simples da NT 2026.005 (cAtivSN, gTribSN/gIBSSN/gCBSSN); Presumido × Real é só indício pelo PIS. Totais e CSV. Atualizado em 30/12/2026: marco de 01/03/2027, alíquotas de 2027 (CBS 10,4% + IBS 0,1%) e suspensão no Simples até 28/02/2027 pela Resolução CGSN nº 200/2026.",
     "url": "https://silvioalbqrq.github.io/identificador-regime-crt/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
@@ -720,7 +720,7 @@
   {
     "id": "50-segmentos",
     "nome": "50 Segmentos na Reforma",
-    "descricao": "E-book setorial da Reforma (50+ setores) com aviso datado de 29/12/2026: cobrança de CBS/IBS só em 01/03/2027, Simples puro sem destaque obrigatório até 28/02/2027 e alíquotas de 2027 de CBS 10,4% + IBS 0,1%. Capítulos internos não editados um a um; estimativas do material são de referência plena.",
+    "descricao": "E-book setorial da Reforma (50+ setores) com aviso datado de 30/12/2026: cobrança de CBS/IBS só em 01/03/2027, Simples puro sem destaque obrigatório até 28/02/2027 (Resolução CGSN nº 200/2026, DAS de jan./fev. pela regra de 2026) e alíquotas de 2027 de CBS 10,4% + IBS 0,1%. Capítulos internos não editados um a um; estimativas do material são de referência plena.",
     "url": "https://silvioalbqrq.github.io/50-Segmentos/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -735,7 +735,7 @@
   {
     "id": "tributacao-dentista",
     "nome": "Tributação para Dentistas",
-    "descricao": "Guia prático: Fator R, equiparação hospitalar, livro-caixa, modelo híbrido CPF+CNPJ e Reforma 2027. Seção da Reforma revisada e datada em 29/12/2026, com marco de cobrança em 01/03/2027.",
+    "descricao": "Guia prático: Fator R, equiparação hospitalar, livro-caixa, modelo híbrido CPF+CNPJ e Reforma 2027. Seção da Reforma revisada e datada em 30/12/2026, com marco de cobrança em 01/03/2027 e suspensão de jan./fev. de 2027 pela Resolução CGSN nº 200/2026.",
     "url": "https://silvioalbqrq.github.io/Tributacao-Dentista/",
     "categoria": "simples-iss",
     "categoriaLabel": "ISS / Simples Nacional",

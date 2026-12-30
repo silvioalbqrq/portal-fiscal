@@ -114,7 +114,7 @@
  {
   "id": "cst-cclasstrib",
   "nome": "Consulta CST × cClassTrib (IBS/CBS)",
-  "descricao": "Busca por CST, cClassTrib, NCM/NBS ou descrição — 18 CSTs e base de busca no snapshot IT 2025.002 v1.70 (173 códigos). Aviso datado de 29/12/2026 no site: a IT v1.80 tem 182 códigos, 179 vigentes, ainda não incorporados à busca. Filtros, detalhe e exportação CSV/JSON.",
+  "descricao": "Busca por CST, cClassTrib, NCM/NBS ou descrição — 18 CSTs e 182 classificações (179 vigentes), base IT 2025.002 v1.80 incorporada à busca em 30/12/2026 a partir da planilha oficial de 23/12/2026. Filtros, detalhe e exportação CSV/JSON.",
   "url": "https://silvioalbqrq.github.io/cst-cclasstrib/",
   "categoria": "reforma",
   "categoriaLabel": "Reforma / IBS-CBS",

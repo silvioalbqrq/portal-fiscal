@@ -2,6 +2,10 @@ const FAV_KEY = "hubfiscal:favoritos:v1";
 // Aliases de IDs renomeados: favorito antigo -> ID atual (migração automática).
 const FAV_ALIASES = {
   "danfe-reforma-nt2026-010": "danfe-reforma-nt2026",
+  // 30/12/2026: cards individuais das IN RFB consolidados em "IN RFB em Foco".
+  "in-rfb-2055-2021": "in-rfb-em-foco",
+  "in-rfb-2353-2026": "in-rfb-em-foco",
+  "in-rfb-2356-2026": "in-rfb-em-foco",
 };
 const ALLOWED_ORIGIN = "https://silvioalbqrq.github.io";
 

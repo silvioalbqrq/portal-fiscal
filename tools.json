@@ -538,10 +538,10 @@
   ]
  },
  {
-  "id": "in-rfb-2353-2026",
-  "nome": "IN RFB nº 2.353/2026 — Dirbi, 211 itens e CBS",
-  "descricao": "Dirbi ampliada de 173 para 211 itens: 38 benefícios novos (174 a 211) a informar desde o período de janeiro/2027, CBS entra nos itens antigos e PIS/Cofins são ajustados à reforma. Dispensa do Simples e do MEI, exceção da CPRB, prazos, multas e exemplos práticos. Entrega de janeiro/2027 até 20/03/2027; janeiro e fevereiro de CBS a confirmar pelo marco de 01/03/2027.",
-  "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/outras-normas/in-rfb-2353-2026.html",
+  "id": "in-rfb-em-foco",
+  "nome": "IN RFB em Foco",
+  "descricao": "Instruções Normativas da Receita Federal reunidas em índice único, em ordem crescente de número: IN RFB nº 2.055/2021 (restituição, compensação, ressarcimento e reembolso), nº 2.353/2026 (Dirbi, 211 itens e CBS), nº 2.355/2026 (PUC da CBS com saldo escritural de PIS/Cofins) e nº 2.356/2026 (retenções de IR e CSLL sobre serviços). Consolidação em 30/12/2026: os cards individuais das INs foram unidos neste índice e as análises seguem acessíveis por ele. Cobrança de IBS/CBS só em 01/03/2027.",
+  "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/in-rfb-em-foco.html",
   "categoria": "reforma",
   "categoriaLabel": "Reforma / IBS-CBS",
   "tipo": "norma",
@@ -549,58 +549,16 @@
   "anoPublicacao": 2026,
   "tags": [
    "IN RFB",
+   "Instrução Normativa",
    "Dirbi",
-   "Benefícios fiscais",
-   "CBS",
-   "Simples Nacional",
-   "CPRB",
-   "2026"
-  ]
- },
- {
-  "id": "in-rfb-2356-2026",
-  "nome": "IN RFB nº 2.356/2026 — Retenções IR e CSLL",
-  "descricao": "Retenções sobre serviços em 2027: fim da retenção conjunta de 4,65% (código 5952), CSLL de 1% no código 5987 e IR de 1% ou 1,5%, com dispensa expressa para o Simples (arts. 22, XI, e 27). Calendário a confirmar: vigência de 01/01/2027 no texto da IN, regra nova provavelmente a partir de 01/03/2027.",
-  "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/outras-normas/in-rfb-2356-2026.html",
-  "categoria": "reforma",
-  "categoriaLabel": "Reforma / IBS-CBS",
-  "tipo": "norma",
-  "orgao": "RFB",
-  "anoPublicacao": 2026,
-  "tags": [
-   "IN RFB",
    "Retenções",
-   "IR",
-   "CSLL",
-   "Simples Nacional",
-   "PIS/Cofins",
-   "2027",
-   "2026"
-  ]
- },
- {
-  "id": "in-rfb-2055-2021",
-  "nome": "IN RFB nº 2.055/2021 — Restituição, compensação e PUC da CBS",
-  "descricao": "Norma geral da Receita Federal sobre restituição, compensação, ressarcimento e reembolso de tributos federais, atualizada pela IN RFB nº 2.355/2026: o PUC usa o saldo escritural de PIS/Cofins de 31/12/2026 contra débitos próprios da CBS (arts. 56-A a 56-F), sem compensação cruzada. Inclui a retenção previdenciária de 11% na cessão de mão de obra e na empreitada: compensação/dedução e restituição do saldo (arts. 32, 33, 90 e 91). Sem efeito direto no Simples puro; cobrança da CBS só em 01/03/2027.",
-  "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/outras-normas/in-rfb-2055-2021.html",
-  "categoria": "reforma",
-  "categoriaLabel": "Reforma / IBS-CBS",
-  "tipo": "norma",
-  "orgao": "RFB",
-  "anoPublicacao": 2021,
-  "tags": [
-   "IN RFB",
    "Restituição",
    "Compensação",
-   "Ressarcimento",
    "PUC",
    "CBS",
-   "PIS/Cofins",
-   "PER/DCOMP",
+   "Simples Nacional",
    "2021",
-   "2026",
-   "Retenção 11%",
-   "Previdenciária"
+   "2026"
   ]
  },
  {

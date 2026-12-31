@@ -56,7 +56,7 @@
   {
     "id": "calculadora-regime-regular",
     "nome": "Calculadora CBS e IBS — Regime Regular",
-    "descricao": "Calcula CBS, IBS estadual/municipal e Imposto Seletivo com motor local no navegador (API RTC/Serpro local opcional): CST (tabela de 18 CSTs), cClassTrib, NCM/NBS e memória de cálculo. Padrão 2027 com CBS 10,4% + IBS 0,1% e cobrança a partir de 01/03/2027, com eficácia da opção suspensa até 28/02/2027 pela Resolução CGSN nº 200/2026. Atualizado em 30/12/2026.",
+    "descricao": "Calcula CBS, IBS estadual/municipal e Imposto Seletivo com motor local no navegador (API RTC/Serpro local opcional): CST (tabela de 18 CSTs), cClassTrib, NCM/NBS e memória de cálculo. Padrão 2027 com CBS 10,4% + IBS 0,1% e cobrança a partir de 01/03/2027. Medicamentos: lista de 875 itens com alíquota zero da Portaria Conjunta MF/CGIBS nº 20/2026 (200009/200053; demais, 200032 com redução de 60%). Atualizado em 31/12/2026.",
     "url": "https://silvioalbqrq.github.io/calculadora-regime-regular/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -114,7 +114,7 @@
   {
     "id": "cst-cclasstrib",
     "nome": "Consulta CST × cClassTrib (IBS/CBS)",
-    "descricao": "Busca por CST, cClassTrib, NCM/NBS ou descrição — 18 CSTs e 182 classificações (179 vigentes), base IT 2025.002 v1.80 incorporada à busca em 30/12/2026 a partir da planilha oficial de 23/12/2026. Filtros, detalhe e exportação CSV/JSON.",
+    "descricao": "Busca por CST, cClassTrib, NCM/NBS ou descrição — 18 CSTs e 182 classificações (179 vigentes), base IT 2025.002 v1.80. Aviso de 31/12/2026: lista de 875 medicamentos com alíquota zero da Portaria Conjunta MF/CGIBS nº 20/2026 (200009/200053 × 200032), sem incorporar a lista à busca — confira pelo registro e pela destinação. Filtros, detalhe e exportação CSV/JSON.",
     "url": "https://silvioalbqrq.github.io/cst-cclasstrib/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -493,7 +493,7 @@
   {
     "id": "atos-conjuntos-rfb-cgibs",
     "nome": "Atos Conjuntos RFB/CGIBS",
-    "descricao": "Análise didática dos Atos Conjuntos RFB/CGIBS nº 1 a 29, Atos Técnicos Conjuntos nº 1 a 17, Portarias Conjuntas da Reforma Tributária e outras normas — ficha, vigência, o que não muda, efeito no Simples e link oficial. Cobrança de IBS/CBS só em 01/03/2027. Atualizado em 30/12/2026.",
+    "descricao": "Análise didática dos Atos Conjuntos RFB/CGIBS nº 1 a 33, Atos Técnicos Conjuntos nº 1 a 18, Portarias Conjuntas da Reforma Tributária (incluindo a MF/CGIBS nº 20/2026, lista de 875 medicamentos com alíquota zero) e outras normas — ficha, vigência, o que não muda, efeito no Simples e link oficial. Cobrança de IBS/CBS só em 01/03/2027. Atualizado em 31/12/2026.",
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -510,6 +510,27 @@
       "DeRE",
       "Simples Nacional",
       "Portarias Conjuntas",
+      "2026"
+    ]
+  },
+  {
+    "id": "portaria-conjunta-mf-cgibs-20-2026",
+    "nome": "Portaria Conjunta MF/CGIBS nº 20/2026 — Medicamentos com alíquota zero",
+    "descricao": "Lista oficial de 875 medicamentos com redução a zero das alíquotas de IBS e CBS (art. 146 da LC nº 214/2025): doenças raras, negligenciadas, oncologia, diabetes, HIV/aids e outras IST, cardiovasculares, Farmácia Popular, soros e vacinas, por princípio ativo, destinação, NCM/SH e registro. Análise com enquadramento cClassTrib 200009/200053 × 200032, checklist e lacunas de fonte. Incluído em 31/12/2026.",
+    "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/portarias-conjuntas/portaria-conjunta-20.html",
+    "categoria": "reforma",
+    "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "norma",
+    "orgao": "MF/CGIBS",
+    "anoPublicacao": 2026,
+    "tags": [
+      "Portaria Conjunta",
+      "MF/CGIBS",
+      "Medicamentos",
+      "Alíquota zero",
+      "IBS",
+      "CBS",
+      "LC 214/2025",
       "2026"
     ]
   },
@@ -726,7 +747,7 @@
   {
     "id": "50-segmentos",
     "nome": "50 Segmentos na Reforma",
-    "descricao": "E-book setorial da Reforma (50+ setores) com aviso datado de 30/12/2026: cobrança de CBS/IBS só em 01/03/2027, Simples puro sem destaque obrigatório até 28/02/2027 (Resolução CGSN nº 200/2026, DAS de jan./fev. pela regra de 2026) e alíquotas de 2027 de CBS 10,4% + IBS 0,1%. Capítulos internos não editados um a um; estimativas do material são de referência plena.",
+    "descricao": "E-book setorial da Reforma (50+ setores) com avisos datados: cobrança de CBS/IBS só em 01/03/2027, Simples puro sem destaque obrigatório até 28/02/2027, alíquotas de 2027 de CBS 10,4% + IBS 0,1% e, em 31/12/2026, lista de 875 medicamentos com alíquota zero da Portaria Conjunta MF/CGIBS nº 20/2026 para os capítulos de farmácias e medicamentos. Capítulos internos não editados um a um; estimativas do material são de referência plena.",
     "url": "https://silvioalbqrq.github.io/50-Segmentos/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",

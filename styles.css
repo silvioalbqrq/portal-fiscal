@@ -285,28 +285,27 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
 .card-actions .btn { flex: 1; }
 .card-url { font-size: .66rem; color: var(--muted); word-break: break-all; }
 
-/* Cards de Ferramentas compactos (01/01/2027): altura ~metade, descrições
-   resumidas em tools.json (texto completo fica no campo "busca", só p/ busca).
-   Escopo :not(.card-norma) preserva a aba Normas como estava. */
-.grid-ferramentas { gap: 10px; }
-.card:not(.card-norma) {
+/* Cards compactos nas duas abas (01/01/2027): Ferramentas e Normas na mesma
+   altura, descrições resumidas em tools.json (texto completo no campo "busca"). */
+.grid { gap: 10px; }
+.card {
   padding: 11px 13px; gap: 5px; border-radius: 12px;
   contain-intrinsic-size: auto 185px;
 }
-.card:not(.card-norma) .badge { font-size: .56rem; padding: 2px 8px; }
-.card:not(.card-norma) .fav-btn { width: 25px; height: 25px; font-size: 13px; border-radius: 7px; }
-.card:not(.card-norma) h3 { font-size: .92rem; line-height: 1.25; }
-.card:not(.card-norma) p { font-size: .78rem; line-height: 1.42; }
-.card:not(.card-norma) .tags { gap: 4px; }
-.card:not(.card-norma) .tags span { font-size: .62rem; padding: 1px 7px; }
+.card .badge { font-size: .56rem; padding: 2px 8px; }
+.card .fav-btn { width: 25px; height: 25px; font-size: 13px; border-radius: 7px; }
+.card h3 { font-size: .92rem; line-height: 1.25; }
+.card p { font-size: .78rem; line-height: 1.42; }
+.card .tags { gap: 4px; }
+.card .tags span { font-size: .62rem; padding: 1px 7px; }
 /* Só as 4 primeiras tags aparecem; todas seguem valendo na busca. */
-.card:not(.card-norma) .tags span:nth-child(n+5) { display: none; }
-.card:not(.card-norma) .card-actions { margin-top: 2px; }
-.card:not(.card-norma) .card-actions .btn { min-height: 31px; padding: 0 12px; font-size: .78rem; border-radius: 8px; }
-.card:not(.card-norma) .card-url { display: none; }
+.card .tags span:nth-child(n+5) { display: none; }
+.card .card-actions { margin-top: 2px; }
+.card .card-actions .btn { min-height: 31px; padding: 0 12px; font-size: .78rem; border-radius: 8px; }
+.card .card-url { display: none; }
 @media (max-width: 760px) {
   /* Alvo de toque um pouco maior no celular, sem voltar à altura antiga. */
-  .card:not(.card-norma) .fav-btn { width: 34px; height: 34px; }
+  .card .fav-btn { width: 34px; height: 34px; }
 }
 
 /* ---------- botões ---------- */

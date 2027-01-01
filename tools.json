@@ -489,7 +489,8 @@
   {
     "id": "anexo-viii-cnpj",
     "nome": "Tabela de Documentos e Orientações — Inscrição, Alteração e Baixa no CNPJ",
-    "descricao": "Anexo II da IN RFB nº 2.333/2026 (ex-Anexo VIII da IN RFB nº 2.119/2022) — 85 registros por Natureza Jurídica com data do evento, ato exigido e base legal com link direto ao artigo.",
+    "descricao": "Documentos do CNPJ por Natureza Jurídica: 85 registros (Anexo II da IN RFB nº 2.333/2026), ato exigido e base legal.",
+    "busca": "Anexo II da IN RFB nº 2.333/2026 (ex-Anexo VIII da IN RFB nº 2.119/2022) — 85 registros por Natureza Jurídica com data do evento, ato exigido e base legal com link direto ao artigo.",
     "url": "https://silvioalbqrq.github.io/Anexo-viii-CNPJ/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas / CNPJ",
@@ -526,7 +527,8 @@
   {
     "id": "atos-conjuntos-rfb-cgibs",
     "nome": "Atos, Atos Técnicos e Portarias Conjuntas",
-    "descricao": "Análise didática de todas as três séries da Reforma Tributária: Atos Conjuntos RFB/CGIBS nº 1 a 33, Atos Técnicos Conjuntos RFB/CGIBS nº 1 a 18 e as 9 Portarias Conjuntas publicadas no site (incluindo as MF/CGIBS nº 19/2026, revisão da lista de 116 insumos para defensivos com redução de 60%, e nº 20/2026, lista de 875 medicamentos com alíquota zero), além de outras normas da Reforma Tributária — ficha, vigência, o que não muda, efeito no Simples e link oficial. Cobrança de IBS/CBS só em 01/03/2027. Atualizado em 01/01/2027.",
+    "descricao": "Análises das três séries: Atos Conjuntos nº 1 a 33, Técnicos nº 1 a 18 e 9 Portarias Conjuntas. Cobrança IBS/CBS só em 01/03/2027. Atualizado em 01/01/2027.",
+    "busca": "Análise didática de todas as três séries da Reforma Tributária: Atos Conjuntos RFB/CGIBS nº 1 a 33, Atos Técnicos Conjuntos RFB/CGIBS nº 1 a 18 e as 9 Portarias Conjuntas publicadas no site (incluindo as MF/CGIBS nº 19/2026, revisão da lista de 116 insumos para defensivos com redução de 60%, e nº 20/2026, lista de 875 medicamentos com alíquota zero), além de outras normas da Reforma Tributária — ficha, vigência, o que não muda, efeito no Simples e link oficial. Cobrança de IBS/CBS só em 01/03/2027. Atualizado em 01/01/2027.",
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -555,7 +557,8 @@
   {
     "id": "resolucao-chat-01-2026",
     "nome": "Resolução CHAT nº 1/2026 — Comitê de Harmonização",
-    "descricao": "Instala o Comitê de Harmonização das Administrações Tributárias (arts. 319 a 321 da LC nº 214/2025), com presidência da RFB e vice do CGIBS até 28/12/2027, Regimento Interno aprovado e resoluções futuras vinculantes para as administrações tributárias. Análise didática com ficha, vigência, o que não muda e fontes oficiais. Incluído em 01/01/2027.",
+    "descricao": "Instala o Comitê de Harmonização (LC nº 214/2025), presidência da RFB e vice do CGIBS até 28/12/2027. Incluído em 01/01/2027.",
+    "busca": "Instala o Comitê de Harmonização das Administrações Tributárias (arts. 319 a 321 da LC nº 214/2025), com presidência da RFB e vice do CGIBS até 28/12/2027, Regimento Interno aprovado e resoluções futuras vinculantes para as administrações tributárias. Análise didática com ficha, vigência, o que não muda e fontes oficiais. Incluído em 01/01/2027.",
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/outras-normas/resolucao-chat-01-2026.html",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -576,7 +579,8 @@
   {
     "id": "perguntas-respostas-rfb-reforma-2026",
     "nome": "Perguntas e Respostas da RFB — Reforma Tributária (orientação)",
-    "descricao": "Orientação da RFB, não norma: edição de 30/12/2026 com nove questões da transição do PIS/Pasep e da Cofins para a CBS — crédito presumido de estoques, mercadorias em trânsito, créditos e Simples Nacional. Na Questão 7, leitura adotada em 01/01/2027: valores não recebidos, ainda que de parcelas não vencidas, de operações realizadas até 28/02/2027 integram a base de fevereiro de 2027, com a divergência com a Resolução CGSN nº 196/2026 mantida registrada na página. Incluído em 01/01/2027.",
+    "descricao": "Orientação da RFB, não norma: 9 questões da transição PIS/Cofins → CBS; divergência da Questão 7 registrada na página. Incluído em 01/01/2027.",
+    "busca": "Orientação da RFB, não norma: edição de 30/12/2026 com nove questões da transição do PIS/Pasep e da Cofins para a CBS — crédito presumido de estoques, mercadorias em trânsito, créditos e Simples Nacional. Na Questão 7, leitura adotada em 01/01/2027: valores não recebidos, ainda que de parcelas não vencidas, de operações realizadas até 28/02/2027 integram a base de fevereiro de 2027, com a divergência com a Resolução CGSN nº 196/2026 mantida registrada na página. Incluído em 01/01/2027.",
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/comunicados/perguntas-respostas-rfb-reforma-30-12-2026.html",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -599,7 +603,8 @@
   {
     "id": "normas-e-informes-tecnicos",
     "nome": "Normas e Informes Técnicos",
-    "descricao": "Notas Técnicas (NT), Informes Técnicos (IT) e Diversos da Reforma Tributária do Portal da NF-e e dos demais DF-e, reunidos em índice único com 18 análises: leiaute, validações, eventos e tabelas de IBS, CBS e Imposto Seletivo, incluindo a NT 2025.002-RTC v1.62 e o IT 2025.002 v1.80 da tabela cClassTrib (182 códigos). Cobrança de IBS/CBS só em 01/03/2027; Simples puro sem destaque obrigatório até 28/02/2027.",
+    "descricao": "Índice de 18 análises de NT, IT e Diversos da Reforma (Portal da NF-e e DF-e). Cobrança de IBS/CBS só em 01/03/2027.",
+    "busca": "Notas Técnicas (NT), Informes Técnicos (IT) e Diversos da Reforma Tributária do Portal da NF-e e dos demais DF-e, reunidos em índice único com 18 análises: leiaute, validações, eventos e tabelas de IBS, CBS e Imposto Seletivo, incluindo a NT 2025.002-RTC v1.62 e o IT 2025.002 v1.80 da tabela cClassTrib (182 códigos). Cobrança de IBS/CBS só em 01/03/2027; Simples puro sem destaque obrigatório até 28/02/2027.",
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/notas-tecnicas.html",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -623,7 +628,8 @@
   {
     "id": "in-rfb-em-foco",
     "nome": "Instruções Normativas RFB",
-    "descricao": "Instruções Normativas da Receita Federal reunidas em índice único, em ordem crescente de número: IN RFB nº 2.055/2021 (restituição, compensação, ressarcimento e reembolso), nº 2.353/2026 (Dirbi, 211 itens e CBS), nº 2.355/2026 (PUC da CBS com saldo escritural de PIS/Cofins), nº 2.356/2026 (retenções de IR e CSLL sobre serviços) e nº 2.359/2026 (retenção conjunta de 4,65% mantida até 28/02/2027, vigência da nº 2.356/2026 em 01/03/2027). Consolidação em 30/12/2026 e IN RFB nº 2.359/2026 incluída em 31/12/2026: os cards individuais das INs foram unidos neste índice e as análises seguem acessíveis por ele. Cobrança de IBS/CBS só em 01/03/2027.",
+    "descricao": "Índice das 5 INs analisadas (nº 2.055/2021 e 2.353, 2.355, 2.356 e 2.359/2026), incl. Dirbi e retenções. Cobrança IBS/CBS só em 01/03/2027.",
+    "busca": "Instruções Normativas da Receita Federal reunidas em índice único, em ordem crescente de número: IN RFB nº 2.055/2021 (restituição, compensação, ressarcimento e reembolso), nº 2.353/2026 (Dirbi, 211 itens e CBS), nº 2.355/2026 (PUC da CBS com saldo escritural de PIS/Cofins), nº 2.356/2026 (retenções de IR e CSLL sobre serviços) e nº 2.359/2026 (retenção conjunta de 4,65% mantida até 28/02/2027, vigência da nº 2.356/2026 em 01/03/2027). Consolidação em 30/12/2026 e IN RFB nº 2.359/2026 incluída em 31/12/2026: os cards individuais das INs foram unidos neste índice e as análises seguem acessíveis por ele. Cobrança de IBS/CBS só em 01/03/2027.",
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/in-rfb-em-foco.html",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -648,7 +654,8 @@
   {
     "id": "sumula-carf-250-2026",
     "nome": "Súmula Carf nº 250 — Crédito incentivado e dever do adquirente",
-    "descricao": "Enunciado aprovado em 14/09/2026, em vigor desde 21/09/2026: o art. 62 da Lei nº 4.502/1964 obriga o adquirente a verificar também os elementos substanciais do documento fiscal quando o crédito fiscal incentivado depende de requisito do fornecedor, da classificação fiscal ou de regime específico, inclusive Ex-Tarifário. Não é norma da Reforma Tributária e não trata de IBS/CBS; sem efeito direto no Simples puro.",
+    "descricao": "Crédito incentivado: o adquirente deve verificar requisitos do fornecedor e da classificação. Fora da Reforma; sem efeito direto no Simples puro.",
+    "busca": "Enunciado aprovado em 14/09/2026, em vigor desde 21/09/2026: o art. 62 da Lei nº 4.502/1964 obriga o adquirente a verificar também os elementos substanciais do documento fiscal quando o crédito fiscal incentivado depende de requisito do fornecedor, da classificação fiscal ou de regime específico, inclusive Ex-Tarifário. Não é norma da Reforma Tributária e não trata de IBS/CBS; sem efeito direto no Simples puro.",
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/outras-normas/sumula-carf-250-2026.html",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
@@ -668,7 +675,8 @@
   {
     "id": "ajustes-sinief-2026",
     "nome": "Ajustes SINIEF em Foco",
-    "descricao": "Portal de estudo dos 46 Ajustes SINIEF de 2026: fichas por ajuste, quiz, cronograma de vigencias e links oficiais. NF-e, NFC-e, CT-e, MDF-e, BP-e, NF3e, NFCom, DC-e. 100% local.",
+    "descricao": "46 Ajustes SINIEF de 2026: fichas, quiz, cronograma de vigências e links oficiais (NF-e, CT-e, MDF-e e outros DF-e). 100% local.",
+    "busca": "Portal de estudo dos 46 Ajustes SINIEF de 2026: fichas por ajuste, quiz, cronograma de vigencias e links oficiais. NF-e, NFC-e, CT-e, MDF-e, BP-e, NF3e, NFCom, DC-e. 100% local.",
     "url": "https://silvioalbqrq.github.io/ajustes-sinief-2026/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
@@ -688,7 +696,8 @@
   {
     "id": "resolucoes-cgsn-2026",
     "nome": "Resoluções CGSN em Foco",
-    "descricao": "Análise didática das Resoluções CGSN nº 185 a 200/2026 (Simples Nacional) — ficha, ementa literal, o que muda e o que não muda, vigência, quem é afetado e fontes oficiais. Resolução nº 200/2026: suspensão de jan./fev. de 2027 e DAS pela regra de 2026; cobrança de IBS/CBS só em 01/03/2027. Atualizado em 30/12/2026.",
+    "descricao": "Resoluções CGSN nº 185 a 200/2026 (Simples): o que muda, vigência e fontes. Nº 200: DAS de jan./fev. de 2027 pela regra de 2026. Atualizado em 30/12/2026.",
+    "busca": "Análise didática das Resoluções CGSN nº 185 a 200/2026 (Simples Nacional) — ficha, ementa literal, o que muda e o que não muda, vigência, quem é afetado e fontes oficiais. Resolução nº 200/2026: suspensão de jan./fev. de 2027 e DAS pela regra de 2026; cobrança de IBS/CBS só em 01/03/2027. Atualizado em 30/12/2026.",
     "url": "https://silvioalbqrq.github.io/cgsn-simples-nacional/",
     "categoria": "consultas",
     "categoriaLabel": "Consultas",
@@ -709,7 +718,8 @@
   {
     "id": "lei-15588-2026",
     "nome": "Lei nº 15.588/2026 — Imposto Seletivo, Cide-Digital e CSLL",
-    "descricao": "Alíquotas do Imposto Seletivo para 2027, com cobrança a partir de 01/03/2027; Cide-Digital de 5% sobre a comissão do marketplace, com efeitos de 01/04/2027; e CSLL de bancos. Incorporou a MP nº 1.399/2026. Incluído em 30/12/2026.",
+    "descricao": "Imposto Seletivo 2027 (cobrança em 01/03/2027), Cide-Digital de 5% sobre comissão de marketplace (01/04/2027) e CSLL de bancos. Incluído em 30/12/2026.",
+    "busca": "Alíquotas do Imposto Seletivo para 2027, com cobrança a partir de 01/03/2027; Cide-Digital de 5% sobre a comissão do marketplace, com efeitos de 01/04/2027; e CSLL de bancos. Incorporou a MP nº 1.399/2026. Incluído em 30/12/2026.",
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/outras-normas/lei-15588-2026.html",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -730,7 +740,8 @@
   {
     "id": "resolucao-senado-61-2026",
     "nome": "Resolução do Senado Federal nº 61/2026 — Alíquotas de referência CBS/IBS",
-    "descricao": "Alíquota de referência da CBS de 10,5%, com alíquota-padrão de 10,4% e IBS de 0,1% em 2027; redutor de 39,7% nas compras governamentais. Simples Nacional e MEI fora da alíquota-padrão. Incluído em 30/12/2026.",
+    "descricao": "CBS de referência 10,5%, padrão 10,4% + IBS 0,1% em 2027; redutor de 39,7% em compras governamentais. Simples/MEI fora do padrão. Incluído em 30/12/2026.",
+    "busca": "Alíquota de referência da CBS de 10,5%, com alíquota-padrão de 10,4% e IBS de 0,1% em 2027; redutor de 39,7% nas compras governamentais. Simples Nacional e MEI fora da alíquota-padrão. Incluído em 30/12/2026.",
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/outras-normas/resolucao-senado-61-2026.html",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",

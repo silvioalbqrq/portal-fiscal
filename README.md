@@ -12,13 +12,15 @@ Um bloco por item (`id`, `nome`, `descricao`, `url`, `categoria`, `categoriaLabe
 A ordem do arquivo é a ordem dos cards; favoritos ficam nas primeiras linhas.
 Nenhuma outra parte do projeto repete essa lista.
 
+Depois de editar o `tools.json`, rode `node gerar-html.js` antes de publicar: ele pré-renderiza os cards no HTML cru (SEO e quem abre sem JS já veem os links) e regenera o JSON-LD e os contadores do `index.html` a partir do `tools.json` — sem duplicar a lista à mão. A visão Normas tem endereço próprio: `index.html#normas` (o clique grava `#normas`/`#ferramentas` na URL).
+
 ## Publicar como `portal-fiscal` no GitHub Pages
 
 1. No GitHub, crie o repositório público `portal-fiscal`.
-2. Suba para a raiz: `index.html`, `styles.css`, `app.js`, `tools.json` e `assets/fonts/plus-jakarta-latin.woff2` (fonte auto-hospedada e pré-carregada).
+2. Suba para a raiz: `index.html`, `styles.css`, `app.js`, `tools.json`, `robots.txt`, `sitemap.xml` e `assets/fonts/plus-jakarta-latin.woff2` (fonte auto-hospedada e pré-carregada).
 3. Em **Settings → Pages → Deploy from branch → `main` / `/ (root)`**.
 4. Acesse `https://silvioalbqrq.github.io/portal-fiscal/`.
-5. Mudou `app.js` ou `styles.css`? Troque o `?v=` do link correspondente em `index.html`.
+5. Mudou `app.js`, `styles.css` ou o conteúdo do `tools.json`? Troque o `?v=` correspondente em `index.html` (no caso do `tools.json`, troque nos dois lugares: o `<link rel="preload">` e o `fetch` em `app.js`).
    O Pages guarda os arquivos por 10 minutos; sem trocar a versão, o visitante continua com o antigo.
 
 Teste local — o `fetch` de `tools.json` não funciona em `file://`, então use um servidor:

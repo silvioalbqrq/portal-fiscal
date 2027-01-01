@@ -215,7 +215,7 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
 }
 .tipo-btn:hover { color: var(--navy); }
 .tipo-btn.active { background: var(--navy); color: #fff; }
-.tipo-btn span { font-variant-numeric: tabular-nums; opacity: .75; }
+.tipo-btn span { font-variant-numeric: tabular-nums; }
 .badge-norma { background: var(--emerald-soft); color: #067a54; }
 .card-norma { border-color: #bfe6d3; }
 
@@ -245,13 +245,6 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
   padding: 18px;
   display: flex; flex-direction: column; gap: 10px;
   transition: border-color .18s, box-shadow .18s, transform .18s;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 280px;
-  contain: layout style;
-}
-.section-como, .footer {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
 }
 .card:hover {
   border-color: #bcd0ea;
@@ -260,7 +253,7 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
 }
 .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .badge {
-  font-size: .6rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+  font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
   background: var(--blue-soft); color: var(--blue);
   border-radius: 999px; padding: 4px 10px; white-space: nowrap;
 }
@@ -274,16 +267,18 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
 .fav-btn:hover { border-color: var(--blue); color: var(--blue); }
 .fav-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
 .card h3 { margin: 0; font-size: 1rem; letter-spacing: -.02em; line-height: 1.3; color: var(--navy); }
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
 .card p { margin: 0; color: var(--muted); font-size: .8rem; flex: 1; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags span {
-  font-size: .66rem; font-weight: 600;
+  font-size: .72rem; font-weight: 600;
   background: #f2f6fb; border: 1px solid var(--line);
   border-radius: 999px; padding: 2px 9px; color: var(--muted);
 }
 .card-actions { display: flex; gap: 8px; margin-top: 4px; }
 .card-actions .btn { flex: 1; }
-.card-url { font-size: .66rem; color: var(--muted); word-break: break-all; }
+.card-url { font-size: .72rem; color: var(--muted); word-break: break-all; }
 
 /* ---------- botões ---------- */
 

@@ -114,7 +114,7 @@
   {
     "id": "cst-cclasstrib",
     "nome": "Consulta CST × cClassTrib (IBS/CBS e Imposto Seletivo)",
-    "descricao": "Busca por CST, cClassTrib, NCM/NBS ou descrição — 18 CSTs e 182 classificações (179 vigentes), base IT 2025.002 v1.80. Imposto Seletivo incluído em 31/12/2026: 5 CSTIS, 39 cClassTribIS (IT 2026.004 v1.00) e alíquotas de 2027 da Lei nº 15.588/2026, com resultado do IS na busca por NCM; tabela NCMIS oficial não incorporada. Aviso de 31/12/2026: lista de 875 medicamentos com alíquota zero da Portaria Conjunta MF/CGIBS nº 20/2026 (200009/200053 × 200032), sem incorporar a lista à busca. Filtros, detalhe e exportação CSV/JSON.",
+    "descricao": "Busca por CST, cClassTrib, NCM/NBS ou descrição — 18 CSTs e 182 classificações (179 vigentes), base IT 2025.002 v1.80. Imposto Seletivo incluído em 31/12/2026: 5 CSTIS, 39 cClassTribIS (IT 2026.004 v1.00) e alíquotas de 2027 da Lei nº 15.588/2026, com a tabela NCMIS oficial incorporada à busca por NCM em 31/12/2026 (149 linhas em 117 NCM, 32 com EXTIPI). Aviso de 31/12/2026: lista de 875 medicamentos com alíquota zero da Portaria Conjunta MF/CGIBS nº 20/2026 (200009/200053 × 200032), sem incorporar a lista à busca. Filtros, detalhe e exportação CSV/JSON.",
     "url": "https://silvioalbqrq.github.io/cst-cclasstrib/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -128,6 +128,7 @@
       "IT 2025.002",
       "Imposto Seletivo",
       "cClassTribIS",
+      "NCMIS",
       "IT 2026.004",
       "Lei nº 15.588/2026"
     ]

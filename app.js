@@ -2,7 +2,7 @@ const FAV_KEY = "hubfiscal:favoritos:v1";
 // Aliases de IDs renomeados: favorito antigo -> ID atual (migração automática).
 const FAV_ALIASES = {
   "danfe-reforma-nt2026-010": "danfe-reforma-nt2026",
-  // 30/12/2026: cards individuais das IN RFB consolidados em "IN RFB em Foco".
+  // 30/12/2026: cards individuais das IN RFB consolidados no card das Instruções Normativas RFB (renomeado em 01/01/2027).
   "in-rfb-2055-2021": "in-rfb-em-foco",
   "in-rfb-2353-2026": "in-rfb-em-foco",
   "in-rfb-2356-2026": "in-rfb-em-foco",
@@ -120,9 +120,8 @@ function atualizarContadorFavoritos() {
 }
 
 function contarFavoritosValidos() {
-  // O chip "Favoritos" existe só em Ferramentas: normas favoritadas não inflam o contador.
   if (!TOOLS.length) return favoritos.size;
-  const ids = new Set(TOOLS.filter((t) => tipoDe(t) === "ferramenta").map((t) => t.id));
+  const ids = new Set(TOOLS.map((t) => t.id));
   let n = 0;
   favoritos.forEach((id) => { if (ids.has(id)) n++; });
   return n;
@@ -145,10 +144,8 @@ function sincronizarFavoritos() {
 async function carregarFerramentas() {
   carregarFavoritos();
   try {
-    // ?v= fixo trocado a cada deploy (como em app.js/styles.css): o Pages guarda 10 min
-    // (max-age=600), então sem trocar a versão o CDN seguiria entregando o tools.json velho.
-    // Nada de Date.now()/no-store: isso anulava o cache do navegador a cada visita.
-    const resp = await fetch("tools.json?v=20261231-01");
+    // ?v= com timestamp: o valor fixo antigo (20261016-01) nunca mudava, então navegador e CDN do Pages (max-age=600) seguiam entregando o tools.json velho.
+    const resp = await fetch("tools.json?v=" + Date.now(), { cache: "no-store" });
     if (!resp.ok) throw new Error("HTTP " + resp.status);
     const data = await resp.json();
     const limpa = sanitizarLista(data);
@@ -248,12 +245,9 @@ function criarCard(t) {
   // Montagem programática (sem innerHTML) evita tratar dados como HTML e segue o guia de segurança.
   const ehNorma = tipoDe(t) === "norma";
   const item = document.createElement("li");
-  const article = document.createElement("article");
-  article.className = ehNorma ? "card card-norma" : "card";
-  article.setAttribute("data-id", t.id);
-  item.appendChild(article);
+  item.className = ehNorma ? "card card-norma" : "card";
 
-  const top = document.createElement("header");
+  const top = document.createElement("div");
   top.className = "card-top";
   const badge = document.createElement("span");
   badge.className = ehNorma ? "badge badge-norma" : "badge";
@@ -262,7 +256,6 @@ function criarCard(t) {
     : (t.categoriaLabel || t.categoria);
   const favBtn = document.createElement("button");
   favBtn.className = "fav-btn";
-  favBtn.type = "button";
   favBtn.setAttribute("data-fav", "");
   favBtn.setAttribute("aria-pressed", "false");
   favBtn.setAttribute("title", "Favoritar");
@@ -270,12 +263,7 @@ function criarCard(t) {
   top.append(badge, favBtn);
 
   const h3 = document.createElement("h3");
-  const titulo = document.createElement("a");
-  titulo.href = t.url;
-  titulo.target = "_blank";
-  titulo.rel = "noopener noreferrer";
-  titulo.textContent = t.nome;
-  h3.appendChild(titulo);
+  h3.textContent = t.nome;
   const p = document.createElement("p");
   p.textContent = t.descricao;
 
@@ -287,20 +275,28 @@ function criarCard(t) {
     tagsBox.appendChild(s);
   });
 
-  const actions = document.createElement("footer");
+  const actions = document.createElement("div");
   actions.className = "card-actions";
   const openBtn = document.createElement("button");
   openBtn.className = "btn btn-primary";
   openBtn.setAttribute("data-open", "");
   openBtn.type = "button";
   openBtn.textContent = ehNorma ? "Consultar norma" : "Abrir";
-  actions.append(openBtn);
+  const ext = document.createElement("a");
+  ext.className = "btn btn-secondary";
+  ext.setAttribute("data-ext", "");
+  ext.target = "_blank";
+  ext.href = t.url;
+  ext.setAttribute("rel", "noopener noreferrer");
+  ext.setAttribute("aria-label", "Abrir " + t.nome + " em nova aba");
+  ext.textContent = "Nova aba";
+  actions.append(openBtn, ext);
 
   const cardUrl = document.createElement("span");
   cardUrl.className = "card-url";
   cardUrl.textContent = t.url.replace("https://", "");
 
-  article.append(top, h3, p, tagsBox, actions, cardUrl);
+  item.append(top, h3, p, tagsBox, actions, cardUrl);
   return { item, favBtn, openBtn };
 }
 
@@ -376,7 +372,6 @@ function abrirViewer(tool) {
   viewerOpen.setAttribute("rel", "noopener noreferrer");
   viewerLoading.style.display = "grid";
   viewerLoading.textContent = "Carregando " + tool.nome + "…";
-  viewerFrame.title = "Visualizador: " + tool.nome;
   viewerFrame.src = tool.url;
   // <dialog> modal já prende o foco, responde ao Esc e deixa o fundo inerte.
   // O scroll por trás é contido via CSS (overscroll-behavior em .viewer:modal e ::backdrop), sem mexer em html/body.
@@ -422,10 +417,6 @@ function setVisao(visao) {
   visaoAtual = visao === "norma" ? "norma" : "ferramenta";
   filtroAtual = "todos";
   anoAtual = "todos";
-  // Termo de busca não atravessa a troca de aba (senão "xml" esconderia todas as normas).
-  busca.value = "";
-  // Visão na URL: reload, voltar e link compartilhado retomam a aba certa.
-  history.replaceState(null, "", visaoAtual === "norma" ? "#normas" : "#ferramentas");
   construirSubabasAnos();
   document.querySelectorAll("[data-visao-btn]").forEach((b) => {
     const ativa = b.dataset.visaoBtn === visaoAtual;
@@ -449,19 +440,9 @@ document.querySelectorAll("[data-visao-btn]").forEach((btn) => {
   btn.addEventListener("click", () => setVisao(btn.dataset.visaoBtn));
 });
 
-// Links da nav trocam a visão e rolam até o catálogo (#normas não tem elemento próprio).
+// Links da nav apenas trocam a visão; a âncora continua rolando até o catálogo.
 document.querySelectorAll("[data-visao]").forEach((link) => {
-  link.addEventListener("click", (e) => {
-    e.preventDefault();
-    setVisao(link.dataset.visao);
-    document.getElementById("ferramentas").scrollIntoView();
-  });
-});
-
-// Voltar/avançar do navegador e deep link (#normas) retomam a visão da URL.
-window.addEventListener("hashchange", () => {
-  const alvo = location.hash === "#normas" ? "norma" : "ferramenta";
-  if (alvo !== visaoAtual) setVisao(alvo);
+  link.addEventListener("click", () => setVisao(link.dataset.visao));
 });
 
 document.querySelectorAll(".chip[data-filter]").forEach((chip) => {
@@ -524,6 +505,4 @@ document.querySelectorAll("[data-reveal]").forEach((link) => {
   });
 });
 
-// Deep link: abrir com #normas já cai na visão Normas (a carga abaixo renderiza de novo).
-if (location.hash === "#normas") setVisao("norma");
 carregarFerramentas();

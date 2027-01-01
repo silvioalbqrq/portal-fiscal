@@ -555,6 +555,26 @@
     ]
   },
   {
+    "id": "resolucoes-cgibs",
+    "nome": "Resoluções CGIBS",
+    "descricao": "Índice das 24 resoluções vigentes do CGIBS (nº 1 a 26/2026; revogadas as nº 11 e 19). Nº 6/2026: Regulamento do IBS. Incluído em 01/01/2027.",
+    "busca": "Resoluções CGIBS vigentes do Comitê Gestor do Imposto sobre Bens e Serviços, em ordem crescente de número: nº 1 a 26/2026 na lista oficial, 24 vigentes e nº 11 e 19/2026 revogadas pela nº 24/2026. Destaque para a Resolução CGIBS nº 6, de 30/04/2026, o Regulamento do IBS, alterada pelas nº 13 e 23/2026; Livro I comum ao IBS e à CBS pela Portaria Conjunta MF/CGIBS nº 7/2026, espelho do Decreto nº 12.955/2026 (Regulamento da CBS). Cada resolução com data, tema, publicação, situação e link oficial; lacunas registradas. Cobrança de IBS/CBS só em 01/03/2027. Incluído em 01/01/2027.",
+    "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/resolucoes-cgibs.html",
+    "categoria": "reforma",
+    "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "norma",
+    "orgao": "CGIBS",
+    "anoPublicacao": 2026,
+    "tags": [
+      "CGIBS",
+      "Resoluções",
+      "Regulamento do IBS",
+      "IBS",
+      "Reforma Tributária",
+      "2026"
+    ]
+  },
+  {
     "id": "resolucao-chat-01-2026",
     "nome": "Resolução CHAT nº 1/2026 — Comitê de Harmonização",
     "descricao": "Instala o Comitê de Harmonização (LC nº 214/2025), presidência da RFB e vice do CGIBS até 28/12/2027. Incluído em 01/01/2027.",

@@ -498,7 +498,7 @@
   {
     "id": "atos-conjuntos-rfb-cgibs",
     "nome": "Atos, Atos Técnicos e Portarias Conjuntas",
-    "descricao": "Análise didática de todas as três séries da Reforma Tributária: Atos Conjuntos RFB/CGIBS nº 1 a 33, Atos Técnicos Conjuntos RFB/CGIBS nº 1 a 18 e as 9 Portarias Conjuntas publicadas no site (incluindo as MF/CGIBS nº 19/2026, revisão da lista de 116 insumos para defensivos com redução de 60%, e nº 20/2026, lista de 875 medicamentos com alíquota zero), além de outras normas, incluindo a Resolução CHAT nº 1/2026, que instala o Comitê de Harmonização das Administrações Tributárias, e, como documento relacionado de orientação, o Perguntas e Respostas da RFB sobre a transição do PIS/Pasep e da Cofins para a CBS — ficha, vigência, o que não muda, efeito no Simples e link oficial. Cobrança de IBS/CBS só em 01/03/2027. Atualizado em 01/01/2027.",
+    "descricao": "Análise didática de todas as três séries da Reforma Tributária: Atos Conjuntos RFB/CGIBS nº 1 a 33, Atos Técnicos Conjuntos RFB/CGIBS nº 1 a 18 e as 9 Portarias Conjuntas publicadas no site (incluindo as MF/CGIBS nº 19/2026, revisão da lista de 116 insumos para defensivos com redução de 60%, e nº 20/2026, lista de 875 medicamentos com alíquota zero), além de outras normas da Reforma Tributária — ficha, vigência, o que não muda, efeito no Simples e link oficial. Cobrança de IBS/CBS só em 01/03/2027. Atualizado em 01/01/2027.",
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -521,8 +521,50 @@
       "Alíquota zero",
       "Defensivos agropecuários",
       "Redução de 60%",
+      "2026"
+    ]
+  },
+  {
+    "id": "resolucao-chat-01-2026",
+    "nome": "Resolução CHAT nº 1/2026 — Comitê de Harmonização",
+    "descricao": "Instala o Comitê de Harmonização das Administrações Tributárias (arts. 319 a 321 da LC nº 214/2025), com presidência da RFB e vice do CGIBS até 28/12/2027, Regimento Interno aprovado e resoluções futuras vinculantes para as administrações tributárias. Análise didática com ficha, vigência, o que não muda e fontes oficiais. Incluído em 01/01/2027.",
+    "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/outras-normas/resolucao-chat-01-2026.html",
+    "categoria": "reforma",
+    "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "norma",
+    "orgao": "CHAT",
+    "anoPublicacao": 2026,
+    "tags": [
       "CHAT",
+      "Comitê de Harmonização",
+      "Harmonização",
+      "RFB",
+      "CGIBS",
+      "LC 214/2025",
+      "Reforma Tributária",
+      "2026"
+    ]
+  },
+  {
+    "id": "perguntas-respostas-rfb-reforma-2026",
+    "nome": "Perguntas e Respostas da RFB — Reforma Tributária (orientação)",
+    "descricao": "Orientação da RFB, não norma: edição de 30/12/2026 com nove questões da transição do PIS/Pasep e da Cofins para a CBS — crédito presumido de estoques, mercadorias em trânsito, créditos e Simples Nacional. A Questão 7, sobre receitas não recebidas no encerramento do regime de caixa, diverge da Resolução CGSN nº 196/2026; divergência registrada na página. Incluído em 01/01/2027.",
+    "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/comunicados/perguntas-respostas-rfb-reforma-30-12-2026.html",
+    "categoria": "reforma",
+    "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "norma",
+    "orgao": "RFB",
+    "anoPublicacao": 2026,
+    "tags": [
       "Perguntas e Respostas",
+      "RFB",
+      "Orientação",
+      "Transição",
+      "PIS/Pasep",
+      "Cofins",
+      "CBS",
+      "Simples Nacional",
+      "Regime de caixa",
       "2026"
     ]
   },

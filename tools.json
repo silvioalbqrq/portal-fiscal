@@ -498,7 +498,7 @@
   {
     "id": "atos-conjuntos-rfb-cgibs",
     "nome": "Atos Conjuntos RFB/CGIBS",
-    "descricao": "Análise didática dos Atos Conjuntos RFB/CGIBS nº 1 a 33, Atos Técnicos Conjuntos nº 1 a 18, Portarias Conjuntas da Reforma Tributária (incluindo as MF/CGIBS nº 19/2026, revisão da lista de 116 insumos para defensivos com redução de 60%, e nº 20/2026, lista de 875 medicamentos com alíquota zero) e outras normas — ficha, vigência, o que não muda, efeito no Simples e link oficial. Cobrança de IBS/CBS só em 01/03/2027. Atualizado em 31/12/2026.",
+    "descricao": "Análise didática dos Atos Conjuntos RFB/CGIBS nº 1 a 33, Atos Técnicos Conjuntos nº 1 a 18, Portarias Conjuntas da Reforma Tributária (incluindo as MF/CGIBS nº 19/2026, revisão da lista de 116 insumos para defensivos com redução de 60%, e nº 20/2026, lista de 875 medicamentos com alíquota zero) e outras normas, incluindo a Resolução CHAT nº 1/2026, que instala o Comitê de Harmonização das Administrações Tributárias, e, como documento relacionado de orientação, o Perguntas e Respostas da RFB sobre a transição do PIS/Pasep e da Cofins para a CBS — ficha, vigência, o que não muda, efeito no Simples e link oficial. Cobrança de IBS/CBS só em 01/03/2027. Atualizado em 01/01/2027.",
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -515,6 +515,8 @@
       "DeRE",
       "Simples Nacional",
       "Portarias Conjuntas",
+      "CHAT",
+      "Perguntas e Respostas",
       "2026"
     ]
   },

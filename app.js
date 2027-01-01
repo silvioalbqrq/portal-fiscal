@@ -250,6 +250,7 @@ function criarCard(t) {
   const item = document.createElement("li");
   const article = document.createElement("article");
   article.className = ehNorma ? "card card-norma" : "card";
+  article.setAttribute("data-id", t.id);
   item.appendChild(article);
 
   const top = document.createElement("header");

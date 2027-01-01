@@ -114,6 +114,8 @@ servidor.listen(0, "127.0.0.1", async () => {
 
     const css = fs.readFileSync(path.join(RAIZ, "styles.css"), "utf8");
     if (css.includes("contain-intrinsic-size: auto 280px")) erros.push("content-visibility nos cards do app.js (página pequena/above-the-fold)");
+    if (!css.includes("grid-auto-rows: 1fr")) erros.push("cards sem linhas de mesma altura (grid-auto-rows)");
+    if (!css.includes('[data-id="cst-cclasstrib"]') || !css.includes("line-clamp: 8")) erros.push("descrição do Consulta CST sem limite de 8 linhas");
   } catch (e) {
     erros.push(e.message);
   }

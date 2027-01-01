@@ -28,7 +28,7 @@ function card(t) {
   const tags = (t.tags || []).map((tag) => `<span>${esc(tag)}</span>`).join("");
   const tagsBox = tags ? `<div class="tags">${tags}</div>` : "";
   return [
-    `<li><article class="card${ehNorma ? " card-norma" : ""}">` +
+    `<li><article class="card${ehNorma ? " card-norma" : ""}" data-id="${esc(t.id)}">` +
       `<header class="card-top"><span class="badge${ehNorma ? " badge-norma" : ""}">${esc(selo(t))}</span>` +
       `<button class="fav-btn" type="button" data-fav aria-pressed="false" title="Favoritar">★</button></header>` +
       `<h3><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.nome)}</a></h3>` +

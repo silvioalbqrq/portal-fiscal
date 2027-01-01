@@ -56,7 +56,7 @@
   {
     "id": "calculadora-regime-regular",
     "nome": "Calculadora CBS e IBS — Regime Regular",
-    "descricao": "Calcula CBS, IBS estadual/municipal e Imposto Seletivo com motor local no navegador (API RTC/Serpro local opcional): CST (tabela de 18 CSTs), cClassTrib, NCM/NBS e memória de cálculo. Padrão 2027 com CBS 10,4% + IBS 0,1% e cobrança a partir de 01/03/2027. Medicamentos: lista de 875 itens com alíquota zero da Portaria Conjunta MF/CGIBS nº 20/2026 (200009/200053; demais, 200032 com redução de 60%). Atualizado em 31/12/2026.",
+    "descricao": "Calcula CBS, IBS estadual/municipal e Imposto Seletivo com motor local no navegador (API RTC/Serpro local opcional): CST (tabela de 18 CSTs), cClassTrib, NCM/NBS e memória de cálculo. Padrão 2027 com CBS 10,4% + IBS 0,1% e cobrança a partir de 01/03/2027. Medicamentos: lista de 875 itens com alíquota zero da Portaria Conjunta MF/CGIBS nº 20/2026 (200009/200053; demais, 200032 com redução de 60%). Atualizado em 31/12/2026. Atualizada em 31/12/2026: preset 200038 (CST 200, redução de 60%, Anexo IX, art. 138) para insumos agropecuários e aquícolas, incluída a lista de 116 insumos para fabricação de defensivos da Portaria Conjunta MF/CGIBS nº 19/2026; rótulo do 200030 corrigido para dispositivos médicos do Anexo IV (art. 131). Confira NCM, descrição, registro no MAPA e destinação.",
     "url": "https://silvioalbqrq.github.io/calculadora-regime-regular/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -114,7 +114,7 @@
   {
     "id": "cst-cclasstrib",
     "nome": "Consulta CST × cClassTrib (IBS/CBS e Imposto Seletivo)",
-    "descricao": "Busca por CST, cClassTrib, NCM/NBS ou descrição — 18 CSTs e 182 classificações (179 vigentes), base IT 2025.002 v1.80. Imposto Seletivo incluído em 31/12/2026: 5 CSTIS, 39 cClassTribIS (IT 2026.004 v1.00) e alíquotas de 2027 da Lei nº 15.588/2026, com a tabela NCMIS oficial incorporada à busca por NCM em 31/12/2026 (149 linhas em 117 NCM, 32 com EXTIPI). Aviso de 31/12/2026: lista de 875 medicamentos com alíquota zero da Portaria Conjunta MF/CGIBS nº 20/2026 (200009/200053 × 200032), sem incorporar a lista à busca. Filtros, detalhe e exportação CSV/JSON.",
+    "descricao": "Busca por CST, cClassTrib, NCM/NBS ou descrição — 18 CSTs e 182 classificações (179 vigentes), base IT 2025.002 v1.80. Imposto Seletivo incluído em 31/12/2026: 5 CSTIS, 39 cClassTribIS (IT 2026.004 v1.00) e alíquotas de 2027 da Lei nº 15.588/2026, com a tabela NCMIS oficial incorporada à busca por NCM em 31/12/2026 (149 linhas em 117 NCM, 32 com EXTIPI). Aviso de 31/12/2026: lista de 875 medicamentos com alíquota zero da Portaria Conjunta MF/CGIBS nº 20/2026 (200009/200053 × 200032), sem incorporar a lista à busca. Filtros, detalhe e exportação CSV/JSON. Atualizado em 31/12/2026: aviso da Portaria Conjunta MF/CGIBS nº 19/2026 — lista revisada de 116 insumos para fabricação de defensivos agropecuários (redução de 60% de IBS/CBS, Anexo IX da LC nº 214/2025) não incorporada à busca; confira por NCM, descrição, registro no MAPA e destinação exclusiva, não só pelo NCM (códigos 200038 e diferimento 515001/510002; cobrança a partir de 01/03/2027).",
     "url": "https://silvioalbqrq.github.io/cst-cclasstrib/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -775,7 +775,7 @@
   {
     "id": "50-segmentos",
     "nome": "50 Segmentos na Reforma",
-    "descricao": "E-book setorial da Reforma (50+ setores) com avisos datados: cobrança de CBS/IBS só em 01/03/2027, Simples puro sem destaque obrigatório até 28/02/2027, alíquotas de 2027 de CBS 10,4% + IBS 0,1% e, em 31/12/2026, lista de 875 medicamentos com alíquota zero da Portaria Conjunta MF/CGIBS nº 20/2026 para os capítulos de farmácias e medicamentos. Capítulos internos não editados um a um; estimativas do material são de referência plena.",
+    "descricao": "E-book setorial da Reforma (50+ setores) com avisos datados: cobrança de CBS/IBS só em 01/03/2027, Simples puro sem destaque obrigatório até 28/02/2027, alíquotas de 2027 de CBS 10,4% + IBS 0,1% e, em 31/12/2026, lista de 875 medicamentos com alíquota zero da Portaria Conjunta MF/CGIBS nº 20/2026 para os capítulos de farmácias e medicamentos. Capítulos internos não editados um a um; estimativas do material são de referência plena. Atualizado em 31/12/2026: aviso na home corrige o resumo — insumos agropecuários e aquícolas do Anexo IX têm redução de 60% de IBS/CBS (art. 138), não alíquota zero; a lista de 116 insumos para fabricação de defensivos da Portaria Conjunta MF/CGIBS nº 19/2026 integra o Anexo IX, com cobrança a partir de 01/03/2027.",
     "url": "https://silvioalbqrq.github.io/50-Segmentos/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",

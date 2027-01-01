@@ -95,7 +95,7 @@
   {
     "id": "conferencia-ibs-cbs-ncm",
     "nome": "Conferência IBS/CBS por NCM",
-    "descricao": "Confere item a item o CST e o cClassTrib de XML de NF-e/NFC-e, planilha, pasta inteira ou .zip/.rar contra a base oficial por NCM, sinaliza divergências, permite escolher a tributação correta e exporta a planilha corrigida — 100% no navegador. Atualizado em 31/12/2026: aviso da Portaria Conjunta MF/CGIBS nº 19/2026 — os 116 NCMs de insumos para fabricação de defensivos agropecuários (redução de 60% de IBS/CBS, Anexo IX da LC nº 214/2025, cClassTrib 200038) entram apenas como possibilidade condicional Revisar, nunca Conforme só pelo NCM; confira descrição, registro no MAPA e destinação na lista oficial.",
+    "descricao": "Consulta rápida pelo código NCM ou pelo nome do produto, com resumo em linguagem simples, e conferência item a item do CST e do cClassTrib de XML de NF-e/NFC-e, planilha, pasta inteira ou .zip/.rar contra a base oficial por NCM: sinaliza divergências, permite escolher a tributação correta e exporta a planilha corrigida — 100% no navegador. Atualizado em 01/01/2027 (consulta reorganizada para o visitante) e em 31/12/2026: aviso da Portaria Conjunta MF/CGIBS nº 19/2026 — os 116 NCMs de insumos para fabricação de defensivos agropecuários (redução de 60% de IBS/CBS, Anexo IX da LC nº 214/2025, cClassTrib 200038) entram apenas como possibilidade condicional Revisar, nunca Conforme só pelo NCM; confira descrição, registro no MAPA e destinação na lista oficial.",
     "url": "https://silvioalbqrq.github.io/consulta-tributacao-ncm/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",

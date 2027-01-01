@@ -498,7 +498,7 @@
   {
     "id": "atos-conjuntos-rfb-cgibs",
     "nome": "Atos Conjuntos RFB/CGIBS",
-    "descricao": "Análise didática dos Atos Conjuntos RFB/CGIBS nº 1 a 33, Atos Técnicos Conjuntos nº 1 a 18, Portarias Conjuntas da Reforma Tributária (incluindo a MF/CGIBS nº 20/2026, lista de 875 medicamentos com alíquota zero) e outras normas — ficha, vigência, o que não muda, efeito no Simples e link oficial. Cobrança de IBS/CBS só em 01/03/2027. Atualizado em 31/12/2026.",
+    "descricao": "Análise didática dos Atos Conjuntos RFB/CGIBS nº 1 a 33, Atos Técnicos Conjuntos nº 1 a 18, Portarias Conjuntas da Reforma Tributária (incluindo as MF/CGIBS nº 19/2026, revisão da lista de 116 insumos para defensivos com redução de 60%, e nº 20/2026, lista de 875 medicamentos com alíquota zero) e outras normas — ficha, vigência, o que não muda, efeito no Simples e link oficial. Cobrança de IBS/CBS só em 01/03/2027. Atualizado em 31/12/2026.",
     "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/",
     "categoria": "reforma",
     "categoriaLabel": "Reforma / IBS-CBS",
@@ -533,6 +533,29 @@
       "MF/CGIBS",
       "Medicamentos",
       "Alíquota zero",
+      "IBS",
+      "CBS",
+      "LC 214/2025",
+      "2026"
+    ]
+  },
+  {
+    "id": "portaria-conjunta-mf-cgibs-19-2026",
+    "nome": "Portaria Conjunta MF/CGIBS nº 19/2026 — Insumos para defensivos com redução de 60%",
+    "descricao": "Revisão da lista de insumos para fabricação de defensivos agropecuários, incluindo novos produtos, sujeitos à redução de 60% das alíquotas de IBS e CBS (Anexo IX da LC nº 214/2025, revisão a cada 120 dias): 116 itens por NCM, descrição e número de registro no MAPA. Análise com a distinção entre redução de 60% (cClassTrib 200038) e diferimento (515001 e 510002 na DUIMP), checklist e lacuna da edição/página do DOU. Incluído em 31/12/2026.",
+    "url": "https://silvioalbqrq.github.io/ato-rfb-cgibs/portarias-conjuntas/portaria-conjunta-19.html",
+    "categoria": "reforma",
+    "categoriaLabel": "Reforma / IBS-CBS",
+    "tipo": "norma",
+    "orgao": "MF/CGIBS",
+    "anoPublicacao": 2026,
+    "tags": [
+      "Portaria Conjunta",
+      "MF/CGIBS",
+      "Defensivos agropecuários",
+      "Insumos agropecuários",
+      "Redução de 60%",
+      "Anexo IX",
       "IBS",
       "CBS",
       "LC 214/2025",

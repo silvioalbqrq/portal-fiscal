@@ -31,3 +31,5 @@ Teste de fumaça (Chrome headless, exige Node): `node teste-fumaca.js`.
 Favoritos: estrela ★ em cada card, salvos no `localStorage` (`hubfiscal:favoritos:v1`) + filtro "Favoritos".
 
 Em 31/12/2026, entrou o card da Portaria Conjunta MF/CGIBS nº 20/2026 (lista de 875 medicamentos com alíquota zero de IBS e CBS) na aba Normas, sub-aba 2026, com órgão MF/CGIBS; o card dos atos foi atualizado para Atos Conjuntos nº 1 a 33 e Técnicos nº 1 a 18, e os cards da Calculadora Regime Regular, da Consulta CST × cClassTrib e do 50 Segmentos passaram a citar a lista de medicamentos, depois da atualização dos sites. Catálogo com 45 itens (35 Ferramentas, 10 Normas).
+
+Em 31/12/2026, entrou o card da Portaria Conjunta MF/CGIBS nº 19/2026 (revisão da lista de 116 insumos para fabricação de defensivos agropecuários com redução de 60% de IBS e CBS, Anexo IX da LC nº 214/2025) na aba Normas, sub-aba 2026, com órgão MF/CGIBS, logo após o card da nº 20/2026; o card dos atos passou a citar as nº 19 e 20/2026. Catálogo com 46 itens (35 Ferramentas, 11 Normas).

@@ -215,7 +215,7 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
 }
 .tipo-btn:hover { color: var(--navy); }
 .tipo-btn.active { background: var(--navy); color: #fff; }
-.tipo-btn span { font-variant-numeric: tabular-nums; }
+.tipo-btn span { font-variant-numeric: tabular-nums; opacity: .75; }
 .badge-norma { background: var(--emerald-soft); color: #067a54; }
 .card-norma { border-color: #bfe6d3; }
 
@@ -229,8 +229,6 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  /* Todas as linhas com a mesma altura: nenhum card fica maior que os outros. */
-  grid-auto-rows: 1fr;
   gap: 14px;
   margin-top: 14px;
   /* <ul> semântico (contagem de itens para leitores de tela) sem marcadores. */
@@ -240,15 +238,20 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
   min-height: 18rem;
 }
 .card {
-  /* O <li> é esticado pela linha; o <article> preenche o <li> inteiro. */
-  height: 100%;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 14px;
   box-shadow: var(--shadow-sm);
-  padding: 17px;
-  display: flex; flex-direction: column; gap: 9px;
+  padding: 18px;
+  display: flex; flex-direction: column; gap: 10px;
   transition: border-color .18s, box-shadow .18s, transform .18s;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 280px;
+  contain: layout style;
+}
+.section-como, .footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }
 .card:hover {
   border-color: #bcd0ea;
@@ -257,7 +260,7 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
 }
 .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .badge {
-  font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+  font-size: .6rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
   background: var(--blue-soft); color: var(--blue);
   border-radius: 999px; padding: 4px 10px; white-space: nowrap;
 }
@@ -270,24 +273,41 @@ code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monosp
 }
 .fav-btn:hover { border-color: var(--blue); color: var(--blue); }
 .fav-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
-.card h3 { margin: 0; font-size: 1rem; letter-spacing: -.02em; line-height: 1.22; color: var(--navy); }
-.card h3 a { color: inherit; text-decoration: none; }
-.card h3 a:hover { text-decoration: underline; }
-.card p { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.42; flex: 1; }
-/* Só o Consulta CST: descrição longa demais, corta em 8 linhas (o texto completo está no site de destino). */
-.card[data-id="cst-cclasstrib"] p {
-  display: -webkit-box; -webkit-box-orient: vertical;
-  -webkit-line-clamp: 8; line-clamp: 8; overflow: hidden;
-}
+.card h3 { margin: 0; font-size: 1rem; letter-spacing: -.02em; line-height: 1.3; color: var(--navy); }
+.card p { margin: 0; color: var(--muted); font-size: .8rem; flex: 1; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags span {
-  font-size: .72rem; font-weight: 600; line-height: 1.3;
+  font-size: .66rem; font-weight: 600;
   background: #f2f6fb; border: 1px solid var(--line);
-  border-radius: 999px; padding: 1px 9px; color: var(--muted);
+  border-radius: 999px; padding: 2px 9px; color: var(--muted);
 }
-.card-actions { display: flex; gap: 8px; margin-top: 2px; }
-.card-actions .btn { flex: 1; min-height: 38px; }
-.card-url { font-size: .72rem; line-height: 1.35; color: var(--muted); word-break: break-all; }
+.card-actions { display: flex; gap: 8px; margin-top: 4px; }
+.card-actions .btn { flex: 1; }
+.card-url { font-size: .66rem; color: var(--muted); word-break: break-all; }
+
+/* Cards de Ferramentas compactos (01/01/2027): altura ~metade, descrições
+   resumidas em tools.json (texto completo fica no campo "busca", só p/ busca).
+   Escopo :not(.card-norma) preserva a aba Normas como estava. */
+.grid-ferramentas { gap: 10px; }
+.card:not(.card-norma) {
+  padding: 11px 13px; gap: 5px; border-radius: 12px;
+  contain-intrinsic-size: auto 185px;
+}
+.card:not(.card-norma) .badge { font-size: .56rem; padding: 2px 8px; }
+.card:not(.card-norma) .fav-btn { width: 25px; height: 25px; font-size: 13px; border-radius: 7px; }
+.card:not(.card-norma) h3 { font-size: .92rem; line-height: 1.25; }
+.card:not(.card-norma) p { font-size: .78rem; line-height: 1.42; }
+.card:not(.card-norma) .tags { gap: 4px; }
+.card:not(.card-norma) .tags span { font-size: .62rem; padding: 1px 7px; }
+/* Só as 4 primeiras tags aparecem; todas seguem valendo na busca. */
+.card:not(.card-norma) .tags span:nth-child(n+5) { display: none; }
+.card:not(.card-norma) .card-actions { margin-top: 2px; }
+.card:not(.card-norma) .card-actions .btn { min-height: 31px; padding: 0 12px; font-size: .78rem; border-radius: 8px; }
+.card:not(.card-norma) .card-url { display: none; }
+@media (max-width: 760px) {
+  /* Alvo de toque um pouco maior no celular, sem voltar à altura antiga. */
+  .card:not(.card-norma) .fav-btn { width: 34px; height: 34px; }
+}
 
 /* ---------- botões ---------- */
 

@@ -28,6 +28,7 @@ function validarFerramenta(t) {
   if (t.anoPublicacao !== undefined &&
       (!Number.isInteger(t.anoPublicacao) || t.anoPublicacao < 1900 || t.anoPublicacao > 2100)) return false;
   if (t.tags !== undefined && !Array.isArray(t.tags)) return false;
+  if (t.busca !== undefined && typeof t.busca !== "string") return false;
   return true;
 }
 
@@ -234,7 +235,7 @@ function filtrar() {
     else if (filtroAtual !== "todos") okFiltro = t.categoria === filtroAtual;
     if (!okFiltro) return false;
     if (!termo) return true;
-    const alvo = normalizar(t.nome + " " + t.descricao + " " + t.url + " " + (t.tags || []).join(" ") + " " + (t.categoriaLabel || "") + " " + (t.orgao || "") + " " + (t.anoPublicacao || "") + " " + (tipoDe(t) === "norma" ? "norma normas legislacao" : "ferramenta ferramentas"));
+    const alvo = normalizar(t.nome + " " + t.descricao + " " + (t.busca || "") + " " + t.url + " " + (t.tags || []).join(" ") + " " + (t.categoriaLabel || "") + " " + (t.orgao || "") + " " + (t.anoPublicacao || "") + " " + (tipoDe(t) === "norma" ? "norma normas legislacao" : "ferramenta ferramentas"));
     return termo.split(/\s+/).every((p) => alvo.includes(p));
   });
   // favoritos (★) nas primeiras linhas; empate mantém o agrupamento do tools.json
@@ -426,6 +427,7 @@ function setVisao(visao) {
   document.getElementById("filtros-ferramentas").hidden = visaoAtual !== "ferramenta";
   document.getElementById("filtros-normas").hidden = visaoAtual !== "norma";
   document.getElementById("anos-normas").hidden = visaoAtual !== "norma";
+  grid.classList.toggle("grid-ferramentas", visaoAtual === "ferramenta");
   document.querySelectorAll(".chip[data-filter]").forEach((c) => {
     const ehTodos = c.dataset.filter === "todos" && !c.closest("#filtros-normas") === (visaoAtual === "ferramenta");
     c.classList.toggle("active", ehTodos);
